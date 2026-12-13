@@ -1,0 +1,86 @@
+// Focus rectangles use the 840 × 560 inspection grid. Each original frame is 1440 × 960.
+// Each row contains the frame ID, caption, focus rectangle and width of the editorial crop.
+const books = {
+ o:{name:'Oryx',model:'ZSA Voyager · QMK',url:'https://configure.zsa.io/voyager/layouts/default/latest/0',
+ rows:[
+ ['o0','Open the default Voyager layout for editing.',230,275,50,52,485],
+ ['o1','Select F. “When tapped” already says F. The link for “held” sits in the sentence below.',229,115,232,59,345],
+ ['o2','Choose “held”. The new row says “Changing…” while the tap above still says F.',226,90,231,42,335],
+ ['o3','Search for Ctrl. Left Ctrl appears alongside compound shortcuts and Right Ctrl.',740,279,154,26,250],
+ ['o4','Choose Left Ctrl. Advice about Chordal Hold appears directly below the two assignments.',231,83,238,122,362],
+ ['o5','Dismiss the editor. Left Ctrl sits beneath F on the same keycap.',231,275,47,48,211],
+ ['o7','Reopen F. Each action has its own Clear link. Use the one beside “When held”.',230,92,233,44,335],
+ ['o8','Clear the hold. The tap line survives and “held” becomes a link again.',231,117,232,56,336],
+ ['o9','Dismiss the editor. F is a single letter again.',231,275,46,49,211]],
+ setup:['o1','o2','o3','o4','o5'],restore:['o7','o8','o9'],
+ matrix:['A verb on F','Stays on tap','Clear the hold line'],insight:'The separate Clear links are precise, though easy to confuse. Name the action “Remove hold”.'},
+ u:{name:'UHK Agent',model:'QWERTY for PC · Base',url:'https://ultimatehackingkeyboard.github.io/agent/',
+ rows:[
+ ['u0','Start on the Base layer. F is a plain letter.',367,192,40,41,425],
+ ['u1','Select F. The field for a secondary role sits below a separate row of modifiers.',279,278,211,66,413],
+ ['u2','Open Secondary role. The choices include layer switches and modifiers. F stays in Scancode.',287,208,89,206,475],
+ ['u3','Choose LCtrl as the secondary role. The modifier buttons above stay untouched.',269,277,192,66,364],
+ ['u4','After Remap key, a small second legend appears at the bottom of F.',366,191,38,40,185],
+ ['u5','Reopen F. Scancode still shows F and Secondary role shows LCtrl.',282,278,216,63,365],
+ ['u6','Open the same menu. None is the first item, above the other roles.',286,116,83,21,251],
+ ['u7','Choose None. The menu now shows the empty role. Remap key commits the change.',286,300,83,21,349],
+ ['u8','After Remap key, the bottom legend is gone. The original scancode is intact.',366,191,38,40,185]],
+ setup:['u1','u2','u3','u3','u4'],restore:['u5','u7','u8'],
+ matrix:['A property of F','Stays in Scancode','Choose None, then remap'],insight:'The compact menu works for someone who knows what a secondary role means. “Hold” would explain the gesture sooner.'},
+ w:{name:'Wootility',model:'60HE demo · v5.4.3',url:'https://wootility.io/',
+ rows:[
+ ['w2','Start in Advanced Keys. The first choice is a type of behavior.',362,331,252,106,415],
+ ['w5','Choose Mod Tap. Assign a key or start from a preset. The editor asks for the action type first.',375,362,283,86,416],
+ ['w6','Select F on the board. It fills Key 1 and unlocks Continue.',375,451,56,64,255],
+ ['w7','Select F and continue. The original F fills Hold. Tap starts empty.',359,410,89,57,246],
+ ['w8','Put F back under Tap. For a moment both actions are F.',359,410,89,57,246],
+ ['w10','Choose left Control for Hold. Now the two boxes match the intended behavior.',359,410,89,57,246],
+ ['w11','Switch to Tester to see separate columns for pressed and released keys.',658,430,307,137,377],
+ ['w13','After a simulated F press, F appears under Released Keys. This only verifies the tester display.',657,432,309,131,388],
+ ['w15','Done leaves an MT symbol on the key. The active list carries the two actual outputs.',635,397,142,40,301],
+ ['w16','Use the trash icon. A confirmation asks about removing the Mod Tap binding as a whole.',420,280,266,93,356],
+ ['w17','Confirm Remove. The active count is zero. The board shows plain F again.',499,161,34,34,219],
+ ['wp1','Separate trial. The Caps Lock preset opens with Fn 2 on Hold and Caps on Tap.',359,410,89,57,246]],
+ setup:['w5','w7','w8','w10','w15'],restore:['w15','w16','w17'],
+ matrix:['Advanced Keys first','Moves to Hold','Remove the binding'],insight:'A preset can spare a beginner the empty slot. The custom path should offer the same protection.'},
+ f:{name:'Keymap Editor',model:'Nick Coutsos · ZMK demo',url:'https://nickcoutsos.github.io/keymap-editor/',
+ rows:[
+ ['f0','Prepared starting point. F is a Key Press, while its neighbors still have home-row behaviors.',310,154,43,43,250],
+ ['f1','Select plain F. The Key Press behavior has one Key Code parameter.',375,295,155,78,330],
+ ['f2','Search for mt in the behavior picker. The result is Mod/Tap.',560,233,152,61,278],
+ ['f3','Choose Mod/Tap. F moves to Hold. Tap is missing, and Apply is disabled.',378,321,141,80,288],
+ ['f4','Open the empty Tap and look up F.',561,254,178,56,300],
+ ['f5','Assign F to Tap. Both parameters now contain the same letter.',280,319,144,81,288],
+ ['f6','Look up lctrl in the Hold field.',561,279,152,60,293],
+ ['f7','Choose Left Control. The miniature key and both parameters update before Apply.',316,319,179,84,311],
+ ['f8','Apply. The key shows &mt and the Control symbol next to F.',310,154,43,43,195],
+ ['f9','Reopen the key. Hold is the first parameter, Tap the second.',400,319,184,85,308],
+ ['f10','Switch from Mod/Tap to the Key Press behavior via kp.',560,209,154,61,280],
+ ['f11','Key Press inherits Control from the first slot. Applying this draft would lose the letter.',388,298,182,75,302],
+ ['f12','Search for F to correct the remaining Key Code.',560,252,178,58,285],
+ ['f13','Choose F again. Check the preview, then Apply.',292,297,182,75,326],
+ ['f14','The final key reads &kp F. The intermediate Control-only draft was never applied.',310,154,43,43,195],
+ ['z1','Original demo. The existing home-row behavior holds Command and taps F.',413,319,269,88,381],
+ ['z4','Original demo. Editing only the hold parameter keeps F under Tap.',322,319,187,78,314],
+ ['zg7','Cross-check. Converting a plain G to Mod/Tap also places the letter under Hold.',381,319,143,80,275]],
+ setup:['f1','f3','f5','f7','f8'],restore:['f9','f11','f14'],
+ matrix:['Change behavior type','Moves to Hold','Reassign F explicitly'],insight:'The parameters are clear once filled. Converting between behaviors preserves a slot, even when the meaning of that slot changes.'},
+ b:{name:'Bazecor',model:'1.13.0 · Mac',url:'https://github.com/Dygmalab/Bazecor/releases/tag/v1.13.0',rows:[['b2','The virtual keyboard setup offers a new file or an existing backup.',417,279,503,174,670]]},
+ m:{name:'MoErgo',model:'Glove80 · macOS layout',url:'https://my.glove80.com/',rows:[['m0','The saved macOS layout opens in read-only mode.',369,261,633,251,760],['m1','Selecting Lower reveals the navigation and number layers without copying the layout.',370,261,633,251,760]]}
+}
+const tasks={
+ setup:{brief:'Give plain F a hold action for left Control. Choose any two editors and step through the same decisions.',names:['Start','Add hold','Assign','Check','Result'],lessons:[
+ 'Where does a new behavior begin? Starting on the letter makes the existing assignment visible before the user chooses anything.',
+ 'The crucial default is which role gets the old value. Preserving the tap lets the person make just the change they came for.',
+ 'Every time a letter must be entered again, there is a new opportunity to change it by accident.',
+ 'The best preview answers two questions together. What will a tap do? What will a hold do?',
+ 'A keycap has room for a clue. Keep the actual action legible on selection, even if the board needs a shorter label.']},
+ restore:{brief:'Remove the hold and get plain F back. Watch which value survives before the last confirmation.',names:['Revisit','Remove','Result'],lessons:[
+ 'A person returning to the key needs to see both jobs and be able to target just one.',
+ 'Removing the extra behavior should leave the original tap intact. Show the remaining value before the user commits.',
+ 'All four boards end at plain F. The final images hide how much the person had to know to get there.']}
+}
+const extraText={
+ 'setup-u-3':'The draft keeps F in Scancode and LCtrl in Secondary role. Choose Remap key.',
+ 'restore-w-0':'The active row lists the binding. Use its trash icon to remove the extra behavior.',
+ 'restore-f-2':'I explicitly reassigned F before Apply. The letter is back because of that correction.'}

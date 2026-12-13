@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give F a second job · KeyPath Field Guide, Vol. 2</title>
+<meta name="description" content="A hands-on study of adding and removing a hold action in four keyboard editors, with an interactive design proposal for KeyPath on Mac.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="study.css">
+<script defer src="captures.js"></script><script defer src="study.js"></script>
+</head><body id="top">
+<a class="skip" href="#compare">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="33" height="33">KeyPath <span>Field Guide</span></a>
+<nav aria-label="In this study"><a href="#compare">Compare</a><a href="#findings">Findings</a><a href="#prototype">Prototype</a><a href="#method">Method</a></nav>
+<a class="older" href="https://malpern.github.io/keypath-field-guide/">Volume 1 ↗</a></div></header>
+<main>
+<section class="wrap cover">
+<div><div class="eyebrow"><b>Vol. 02</b> &nbsp; / &nbsp; Interaction study 01 &nbsp; · Draft</div>
+<h1>Give F a second job.<br><i>Keep the first.</i></h1>
+<p>Tap F to type a letter. Hold it for Control. In two of the four editors I tried, adding a hold meant putting the letter back by hand.</p>
+<div class="actions"><a class="solid" href="#compare">Compare the editors <span>↓</span></a><a class="under" href="#prototype">Try the KeyPath idea</a></div></div>
+<figure class="plate">
+<div class="diagram">
+<svg viewBox="0 0 520 312" role="img" aria-label="F keycap with two paths. A tap types f. Holding activates Control.">
+<defs>
+<linearGradient id="front" x2="0" y2="1"><stop stop-color="#e95013"/><stop offset=".84" stop-color="#ec591d"/><stop offset="1" stop-color="#c7410c"/></linearGradient>
+<linearGradient id="side"><stop stop-color="#d0420c"/><stop offset="1" stop-color="#9f2d08"/></linearGradient>
+<linearGradient id="surface" x1=".18" y1="0" x2=".7" y2="1"><stop stop-color="#ffaf76"/><stop offset=".2" stop-color="#ff9050"/><stop offset=".82" stop-color="#ff7738"/><stop offset="1" stop-color="#ff9253"/></linearGradient>
+<filter id="shadow" x="-40%" y="-60%" width="180%" height="250%"><feGaussianBlur stdDeviation="8"/></filter>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#b3b6a8"/></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter>
+<clipPath id="shape"><path d="M65 110Q65 84 88 78L211 49Q234 45 246 61L288 119Q296 128 297 144L304 190Q307 207 288 213L126 257Q103 262 97 242L58 182Z"/></clipPath>
+</defs>
+<rect x="5" y="12" width="498" height="282" fill="url(#dots)" opacity=".61"/>
+<g stroke="#859487" fill="none"><path d="M2 50h10m-5-5v10M2 266h10m-5-5v10M492 50h10m-5-5v10M492 266h10m-5-5v10"/><path d="M52 204l263-70M73 81l137 202" stroke-dasharray="3 4"/></g>
+<path d="M55 180L255 115L312 212L114 271Z" fill="#452612" opacity=".3" filter="url(#shadow)"/>
+<g id="cap">
+<path d="M65 107L54 168Q52 181 58 191L95 250Q105 264 125 259L289 214Q308 209 305 192L294 133L226 91Z" fill="url(#front)" stroke="#992f0b"/>
+<path d="M65 105L54 168Q52 181 58 191L95 250Q99 255 105 258L119 196Z" fill="url(#side)"/>
+<path d="M83 77L211 49Q234 44 246 61L288 119Q310 148 276 157L137 197Q114 203 104 186L69 121Q55 85 83 77Z" fill="url(#surface)" stroke="#d04a17" stroke-width="1.4"/>
+<path d="M70 117Q60 85 86 79L214 51Q232 47 243 62M105 184Q114 201 136 194L276 155Q294 151 293 140" fill="none" stroke="#ffc492" stroke-width="3"/>
+<g transform="matrix(1 -.245 .54 .84 179 124)" fill="#462216"><path d="M-23 -38h52v13h-36v19h30v13h-30v30h-16Z"/>
+<rect x="-16" y="55" width="32" height="4" rx="2" fill="#ffb081"/><rect x="-16" y="57" width="32" height="3" rx="2" fill="#b53b07"/></g>
+<rect x="50" y="47" width="257" height="224" clip-path="url(#shape)" filter="url(#grain)" style="mix-blend-mode:multiply" opacity=".13"/>
+</g>
+<g class="branch tap"><path d="M235 108H299L335 72H381"/><circle cx="235" cy="108" r="4"/><circle cx="381" cy="72" r="4"/><text x="395" y="64">TAP</text><text class="keytext" x="395" y="96">f</text></g>
+<g class="branch hold"><path d="M247 198H316L346 228H382"/><circle cx="247" cy="198" r="4"/><circle cx="382" cy="228" r="4"/><text x="395" y="219">HOLD</text><text class="keytext" x="394" y="251">⌃ Ctrl</text></g>
+</svg><button id="press" aria-label="Tap or hold the illustrated F key" aria-describedby="instruct"></button></div>
+<figcaption id="instruct" aria-live="polite">Try a tap or a long press on the key.</figcaption></figure>
+</section>
+<section class="wrap chapter" id="compare">
+<div class="kicker">01 &nbsp; / &nbsp; Side by side</div>
+<div class="title"><h2>Follow the letter.</h2><div class="switch" id="task"><button aria-pressed="true">Add Control</button><button aria-pressed="false">Restore F</button></div></div>
+<p id="brief"></p>
+<div id="viewer">
+<div class="controls"><button id="play" class="solid">▶ Play</button><div id="steps"></div><div class="arrows"><button id="prev" aria-label="Previous step">←</button><button id="next" aria-label="Next step">→</button></div></div>
+<div class="pair"></div>
+<div id="take" aria-live="polite"></div>
+<div class="footnote"><span>Tap and Hold labels summarize each draft. Select a capture to see the full sequence.</span><button class="under" id="zoom">Show full screens</button></div>
+</div></section>
+<section id="findings" class="wrap chapter"><div class="kicker">02 &nbsp; / &nbsp; Findings</div>
+<h2>What stays the same?</h2>
+<p class="intro">Watch the instant a second action becomes possible. In Oryx and Agent, the letter stays where it was. In Wootility and Keymap Editor, the letter moves into the first slot. That slot happens to be Hold.</p>
+<div id="matrix"></div>
+<div class="essay">
+<div><h3>The strongest evidence comes from doing it twice.</h3><p>The ZMK demo opens with a home-row behavior already on F. Swapping Command for Control left Tap alone. Starting with a plain F in that very same editor gave a different result.</p><p><strong>The distinction is between adding and replacing.</strong> A person adding a hold expects the tap to stay put. Someone replacing an existing hold deserves to see exactly what will go away.</p></div>
+<div class="exhibit" id="counter"></div>
+</div>
+<div class="essay">
+<div><h3>A shortcut through setup can teach the rule.</h3><p>Wootility’s custom editor began with an empty Tap. Its Caps Lock preset supplied both halves at once. Opening the preset revealed an ordinary editable pair. That is a better introduction to an unfamiliar concept than a definition of Mod Tap.</p><p>For KeyPath, let someone open a pack, try one example and inspect the resulting key. Keep the same editor when they make it their own.</p></div>
+<div class="exhibit" id="preset"></div>
+</div>
+<div class="essay"><div><h3>Teach at the moment of choice.</h3><p>Oryx surfaced Chordal Hold advice after F gained a modifier. Wootility put a tester one tab from the edit. One spots a pattern. The other gives you somewhere to try it.</p><p>Combine those ideas with a familiar Mac shortcut. After choosing Command, invite the person to hold F and press C. A timing slider can wait until they have tried typing.</p></div>
+<div class="exhibit" id="teach"></div></div></section>
+<section id="prototype" class="dark"><div class="wrap chapter">
+<div class="kicker">03 &nbsp; / &nbsp; A KeyPath proposal</div>
+<h2>Let the rule grow with you.</h2>
+<p class="intro">KeyPath already supports tap and hold. Its <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/guides/tap-hold.md">Custom Rules guide</a> asks you to choose Start and Finish before adding a gesture. What if you could add a hold right on the key, try it and take it back?</p>
+<div class="mac">
+<div class="toolbar"><div class="lights" aria-hidden="true">● ● ●</div> KeyPath <span>Interactive concept</span></div>
+<div class="workbench">
+<div class="keyboard">
+<div class="keyboardtitle">Try your draft <span>Mac · Letter keys</span></div>
+<div id="board"></div>
+<div class="feedback"><div id="meter"></div><div id="result" role="status"></div></div>
+<div id="shortcuts"><button id="tapTest">Tap F</button><button id="holdTest">Hold F</button><button id="chordTest">Hold F + C</button></div>
+</div>
+<div class="inspector"><div class="inspectorHead"><b>F</b><span id="dirty"></span></div>
+<label>Tap<select id="tap"><option value="f">F</option><option>Escape</option><option>Tab</option></select></label>
+<label>Hold<select id="hold"><option value="">Add a hold…</option><option value="Control">⌃ Control</option><option value="Command">⌘ Command</option><option value="Arrows">Arrow keys</option></select></label>
+<div id="summary"></div><button class="link" id="remove">Remove hold</button>
+<div class="savebar"><button id="undo">Undo</button><button id="save">Save draft</button></div></div>
+</div></div>
+<div class="protoCaption"><span>Simulation only. No system keys change. The 350 ms delay illustrates a hold and does not model Kanata’s timing rules.</span><button id="reset" class="under">Reset demo</button></div>
+<div class="routes"><div><b>01 &nbsp; Keep your tap</b><p>Change Tap to Escape. Add Control, then remove the hold. Escape should survive both changes.</p></div><div><b>02 &nbsp; See the shortcut</b><p>Choose Command. Hold the orange F and press C, or use the example button. Watch the shortcut appear.</p></div><div><b>03 &nbsp; Go further</b><p>Choose Arrow keys. Hold F to reveal the arrows under I, J, K and L. Release F to bring the letters back.</p></div></div>
+</div></section>
+<section class="wrap chapter" id="decision"><div class="kicker">04 &nbsp; / &nbsp; Product call</div>
+<h2>Make one key effortless first.</h2>
+<div class="recommend"><div><h3>Start with the tap.</h3><p>Keep the current output when adding or removing a hold, including an existing remap. Show both jobs on the selected key. If a pack owns the hold, name it before replacing it. Undo should restore the whole prior rule.</p></div>
+<div><h3>Earn the extra controls.</h3><p>Keep advanced gestures and <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/guides/home-row-mods.md">Typing Feel</a> available. Leave the first edit free of firmware vocabulary, timing controls and a separate advanced workspace. Expert settings are useful once there’s a specific behavior to tune.</p></div>
+<div><h3>Try to disprove it.</h3><p>Compare the shipping editor and this proposal with new and experienced Mac users. Alternate which version they see first. Ask them to add a hold, predict both outputs, then remove it from a key already mapped to Escape.</p><p>Track unaided completion, accidental tap changes and time on a plain remap. Reject the design if it hides a replacement or makes simple remaps harder.</p></div></div>
+</section>
+<section id="method" class="wrap chapter"><div class="kicker">05 &nbsp; / &nbsp; Research notes</div><h2>Behind the screens.</h2>
+<div class="method"><div><p>On December 13, 2026, I used Playwright on a Mac mini to drive four editors in isolated Chromium sessions at 1440 × 960. I assigned left Control to a hold on F, checked the displayed result and returned to plain F. These are observed interface states. The replay aligns decisions and omits intermediate clicks.</p>
+<p>Agent and Wootility ran from local web captures. Oryx and Keymap Editor ran in fresh web sessions. I changed the ZMK demo’s existing F binding to plain Key Press before the matched run. I checked the original binding separately.</p>
+<p>No keyboard was paired or flashed. This study makes no claims about physical timing, whether changes survive a restart or how quickly people learn. The KeyPath baseline comes from the guides to <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/guides/remapping.md">remapping</a>, <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/guides/tap-hold.md">tap and hold</a> and <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/guides/packs.md">packs</a>. The prototype and recommendations are design hypotheses.</p></div>
+<div><b>Editors and captured sequences</b><div id="sourceList"></div><p class="small">Each sequence includes full frames. The orange outlines and camera moves in Compare are editorial annotations.</p></div></div>
+<details><summary>Two more approaches to trying an editor safely</summary><p>Bazecor 1.13.0 offered a virtual Raise without a device. I stopped at the file dialog. The MoErgo public layout let me inspect the Lower layer in read-only mode. KeyPath could let people explore a pack the same way before enabling it. Neither is in the matched comparison. VIA stopped at device authorization.</p><div id="extra"></div></details>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top">↑ Back to top</a><a href="https://keypath-app.com/">KeyPath · Keys that do more. ↗</a><a href="https://malpern.github.io/keypath-field-guide/#tools">All 20 editors in Vol. 1 ↗</a></div></footer>
+<dialog id="light" aria-labelledby="lightTitle"><div class="dialogbar"><strong id="lightTitle"></strong><button id="close">Close ×</button></div><div id="full"><img alt=""></div><div class="dialogbar"><button id="backFrame" aria-label="Previous capture">←</button><span id="caption"></span><button id="nextFrame" aria-label="Next capture">→</button><button id="actual">Zoom in</button></div></dialog>
+</body></html>
