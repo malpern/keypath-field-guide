@@ -6,7 +6,7 @@ let pair=['k','o'], task='setup', step=0, zoom=true, timer
 const byId = new Map(Object.values(books).flatMap(book=>book.rows.map(row=>[row[0],{book,row}])))
 const frame = id => byId.get(id).row
 const pathFor = id => 'frames/'+id+'.webp'
-// These are labeled teaching diagrams. Only k0 is a release screenshot.
+// These are labeled teaching diagrams. k0, k9 and k10 are actual images.
 function keyDiagram(id){
  const stepNumber=Number(id.slice(1))
  const label=(x,y,s,size=22,fill='#37433e',weight=520,anchor='middle')=>
@@ -136,8 +136,8 @@ function exhibit(where,items){
 }
 exhibit('#counter',[['Existing hold','z4','ZMK · Changing Command to Control left F in the tap field.'],['Plain letter','f3','ZMK · Changing Key Press to Mod/Tap moved F to Hold.'],['Reverse','f11','ZMK · Switching back kept Control. I had to reselect F.']])
 exhibit('#preset',[['Custom','w7','Wootility · A new custom binding starts with a blank Tap field.'],['Preset','wp1','Wootility · A preset keeps Caps on tap and adds Fn 2 on hold.']])
-exhibit('#teach',[['After choosing','o4','Oryx · Home-row advice appears once the assignment makes it relevant.'],['While trying','w13','Wootility · The tester records a released F beside the binding.']])
-$('#sourceList').innerHTML=ids.map(id=>{const b=books[id];return `<div><a href="${b.url}">${b.name} ↗</a><button class="under" data-id="${b.rows[0][0]}">${id==="k"?"2 images + diagrams":b.rows.length+" frames"} →</button></div>`}).join('')
+exhibit('#teach',[['KeyPath','k10','KeyPath · The first-run screen promises a practice menu where pressing the real key has a visible effect.'],['Oryx','o4','Oryx · Home-row advice appears once the assignment makes it relevant.'],['Wootility','w13','Wootility · The tester records a released F beside the binding.']])
+$('#sourceList').innerHTML=ids.map(id=>{const b=books[id];return `<div><a href="${b.url}">${b.name} ↗</a><button class="under" data-id="${b.rows[0][0]}">${id==="k"?"3 images + diagrams":b.rows.length+" frames"} →</button></div>`}).join('')
 $('#extra').innerHTML=['b2','m1'].map(id=>'<div>'+still(id)+'<a href="'+byId.get(id).book.url+'">'+byId.get(id).book.name+' ↗</a></div>').join('')
 const dlg=$('#light')
 let book, pos
@@ -148,7 +148,7 @@ function resetScale(){
 function showFrame(delta=0){
  pos+=delta;resetScale()
  const [id,description]=book.rows[pos]
- $('#lightTitle').textContent=book.name+(book===books.k?(pos===0?' · Release snapshot':pos===9?' · Pack screenshot':' · Diagram'):'')+' · '+(pos+1)+' / '+book.rows.length
+ $('#lightTitle').textContent=book.name+(book===books.k?(pos===0?' · Release snapshot':pos===9?' · Pack screenshot':pos===10?' · First run':' · Diagram'):'')+' · '+(pos+1)+' / '+book.rows.length
  $('#full img').src=visualFor(id);$('#full img').alt=description
  $('#caption').textContent=description
  $('#backFrame').disabled=!pos
@@ -238,7 +238,14 @@ $$('#layout button').forEach((b,i)=>b.onclick=()=>{
  displayRows()
 })
 $('#slot').onchange=displayRows
+function resetPractice(){
+ $('#practice').hidden=rule.hold!=='Control'||rule.tap!=='f'
+ $('#practice').classList.remove('up','typed')
+ $('#practice span').textContent=''
+}
+$('#again').onclick=()=>{cancelPress();resetPractice();say('The caret is back on the second line.')}
 function sync(){
+ resetPractice()
  displayRows()
  cancelPress()
  $('#tap').value=rule.tap;$('#hold').value=rule.hold
@@ -271,6 +278,11 @@ function activate(){
 }
 function end(){
  if(!active)return
+ if(!held&&!$('#practice').hidden){
+ $('#practice').classList.remove('up')
+ $('#practice span').textContent='f'
+ $('#practice').classList.add('typed')
+ }
  const message=held?output||rule.hold+' released · No letter typed.':'F → '+rule.tap
  cancelPress();say(message)
 }
@@ -278,6 +290,10 @@ function strike(k){
  if(active&&!held&&rule.hold){clearTimeout(holdTimer);activate()}
  if(!held){say(k+' → '+k.toLowerCase());return}
  output=rule.hold==='Arrows'?(dirs[k]?k+' → '+dirs[k]+' '+names[k]+' arrow':k+' → '+k.toLowerCase()):(rule.hold==='Command'?'⌘':'⌃')+k+(rule.hold==='Command'&&k==='C'?' · Copy':rule.hold==='Command'&&k==='P'?' · Print':'')
+ if(!$('#practice').hidden&&k==='P'){
+ $('#practice').classList.add('up')
+ output='⌃P · Caret on the first line'
+ }
  say(output)
 }
 bindPress(mainKey,begin,end,()=>{if(active){cancelPress();say('Press canceled.')}})

@@ -140,7 +140,8 @@ books.k={
  ['k6','Select F, choose Hold and open Clear mapping. Its scope depends on which behavior you selected.',420,280,720,322,840],
  ['k7','Choose “Clear Hold Only”. The editor clears the hold action separately from Tap.',420,280,720,322,840],
  ['k8','We expect the original tap to remain. Reopening the saved mapping still needs a live check.',420,280,720,322,840],
- ['k9','Home Row Mods · Pack detail in the release guide. F shows Command, the initial hold in this preset.',357,272,85,92,500]
+ ['k9','Home Row Mods · Pack detail in the release guide. F shows Command, the initial hold in this preset.',357,272,85,92,500],
+ ['k10','KeyPath 1.5.1 · First run on the Mac mini guest. The screen offers Escape on tap, Caps Lock on hold and a practice menu after saving.',173,321,306,181,435]
  ],
  setup:['k1','k2','k3','k4','k5'],restore:['k6','k7','k8'],
  matrix:['Tap menu under F','Separate tap setting','Clear Hold Only'],

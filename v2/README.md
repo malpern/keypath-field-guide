@@ -6,7 +6,7 @@ To read offline, download this directory. Open index.html directly. All function
 
 ## Study 01 · Give F a second job
 
-Start with KeyPath 1.5.1 on Mac. The opening screenshot is the release’s [inspector snapshot](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testOverlay_WithInspectorOpen.overlay-with-inspector-open.png). The second image shows the [Home Row Mods pack](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/images/help/pack-detail-home-row-mods.png). The F sequence uses labeled diagrams based on the Mapper source and guides. Standalone modifier capture and saved state after clearing Hold remain unverified.
+Start with KeyPath 1.5.1 on Mac. The opening screenshot is the release’s [inspector snapshot](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testOverlay_WithInspectorOpen.overlay-with-inspector-open.png). The second image shows the [Home Row Mods pack](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/images/help/pack-detail-home-row-mods.png). The third is a first-run window capture in a disposable macOS guest on the Mini. The F sequence uses labeled diagrams based on the Mapper source and guides. Standalone modifier capture and saved state after clearing Hold remain unverified.
 
 Reproduce the matched task from a plain F on the base layer. Set left Control on hold, keep F on tap, inspect the edited board, then restore plain F through the editor. Do not flash a keyboard. Capture screen states at 1440 × 960.
 
