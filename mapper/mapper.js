@@ -2,17 +2,19 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const examples = {
+  calculator: ['F16', {Tap:'Open Calculator'}],
+  broken: ['A', {Tap:'A', 'Double tap':'F'}],
   plain: ['Caps Lock', {Tap:'Escape'}],
   dual: ['F', {Tap:'F', Hold:'Control'}],
   rich: ['F', {Tap:'F', Hold:'Control', 'Double tap':'Open Mail'}]
 }
 const gestures = ['Tap','Hold','Double tap','Triple tap','Shift','Combo']
 const families = {
-  Keys:['F','Escape','Tab','Return','Space','Caps Lock'],
+  Keys:['A','F','F16','Escape','Tab','Return','Space','Caps Lock'],
   Shortcuts:['Copy ⌘C','Paste ⌘V','Undo ⌘Z'],
   'System actions':['Volume Up','Mute','Mission Control'],
-  Apps:['Open Mail','Open Safari'],
-  Symbols:['Em dash —','Ellipsis …'],
+  Apps:['Open Calculator','Open Mail','Open Safari'],
+  Symbols:['Em dash —','Ellipsis …','Left brace {','Right brace }'],
   More:['Open Downloads','Open apple.com','Run script']
 }
 const held = {Modifiers:['Control','Shift','Command','Option'],Layers:['Navigation layer']}
@@ -33,6 +35,8 @@ function feedback() {
   const empty = gestures.filter(g=>!values[g]).length
   if(layout==='full') return empty ? '<b>'+empty+' unused '+(empty===1?'row':'rows')+'.</b> Easy to discover every gesture. The empty fields compete with the assignments you need to read.' : 'Every slot is in use. The complete form and the assigned list now tell the same story.'
   if(layout==='pair') return extra.length ? '<b>'+extra.length+' more '+(extra.length===1?'assignment is':'assignments are')+' hidden.</b> Open '+label(selected)+' below the source. A dot tells you a behavior is set. Select it to learn what it does.' : '<b>The pair earns its space.</b> For one assignment you can see the entire mapping. Open Tap to find Hold.'
+  if(demo==='calculator'&&values.Tap==='Open Calculator'&&!extra.length) return '<b>F16 opens Calculator.</b> This still fits one pair. Try Choose action and search for “brace” to give F16 a symbol instead.'
+  if(demo==='broken'&&values.Tap==='A'&&values['Double tap']==='F'&&extra.length===1) return '<b>Tap A to type a. Double tap A to type f.</b> Try clearing Double tap. The ordinary A survives, and Undo restores F.'
   if(!extra.length) return '<b>One job, one pair.</b> A single remap needs no list. Try Add behavior → Hold → Control.'
   return '<b>One editor, '+(extra.length+1)+' visible assignments.</b> Select a row to edit it. The other '+(extra.length===1?'stays':'assignments stay')+' in view. Clear a secondary action and the list shrinks.'
 }
@@ -152,18 +156,19 @@ for(const [id,mode,example] of [['inspect','pair','dual'],['trySimple','active',
     else focusSelected()
   }
 }
-loadExample('dual')
+const requestedExample=new URLSearchParams(location.search).get('example')
+loadExample(Object.hasOwn(examples,requestedExample)?requestedExample:'dual')
 
 // Keep the screenshots and the claims about them together, even after filtering.
 groups.forEach((name,i)=>$('#filter').add(new Option(name,i)))
 $('#entries').innerHTML=studies.map(([id,name,group,proof,first,back,detail,decision,pic,caption,url])=>{
-  const plate=typeof pic==='number'?plates[id][pic]:null
-  const file=plate?'../../images/'+plate.name:'../frames/'+pic+'.webp'
+  const plate=typeof pic==='object'?pic:null
+  const file=plate?'../images/'+plate.name:'../frames/'+pic+'.webp'
   return `<details data-group="${group}" data-proof="${proof}">
     <summary><span><b>${name}</b><small>${proof}</small></span><span>${first}</span><span>${back}</span></summary>
     <div class="detail"><figure><button class="picture" data-img="${file}" data-label="${name} · ${caption}"><img loading="lazy" src="${file}" alt="${name} · ${caption}"></button>
     <figcaption>${caption} <a href="${plate?plate.src:'../#compare'}">${plate?'Image source':'Capture sequence'} ↗</a></figcaption></figure>
-    <div><span class="tag">${groups[group]}</span><p>${detail}</p><p><b>For KeyPath</b> · ${decision}</p><a href="${url}">Product reference ↗</a> &nbsp; <a href="../../#tool/${id}">Full profile →</a></div></div>
+    <div><span class="tag">${groups[group]}</span><p>${detail}</p><p><b>For KeyPath</b> · ${decision}</p><a href="${url}">Product reference ↗</a></div></div>
     </details>`
 }).join('')
 const visible=()=>all('#entries details:not([hidden])')
@@ -204,3 +209,39 @@ for(const dialog of [viewer,choose])dialog.onclick=e=>{
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
   }
 }
+
+// Preview the effect of a single assignment versus a reciprocal change.
+// One local commit represents the whole edit, including both sides of a swap.
+const editButtons=all('[data-edit]')
+const applyPreview=$('#applyPreview')
+const undoPreview=$('#undoPreview')
+function previewEdit(kind,applied=false){
+  const swap=kind==='swap'
+  const original=kind==='original'
+  for(const button of editButtons){
+    button.setAttribute('aria-pressed',button.dataset.edit===kind)
+    button.disabled=applied
+  }
+  $('.miniBoard').dataset.kind=kind
+  $('#winOut').textContent=swap?'⌥ Option':'⌘ Command'
+  $('#altOut').textContent=original?'⌥ Option':'⌘ Command'
+  $('.directions span').textContent=original?'Alt → Option (original)':'Alt → Command'
+  $('#reverse').textContent=swap?'Win → Option':'Win → Command (unchanged)'
+  $('.swapDesk .toolbar span:last-child').textContent=applied?'Applied':original?'Original':'Draft'
+  applyPreview.textContent=swap?'Apply swap':original?'Preview replacement':'Apply replacement'
+  applyPreview.disabled=applied
+  undoPreview.disabled=!applied
+  $('#swapStatus').textContent=original?'Undone · Win sends Command and Alt sends Option. The MacBook is unchanged.':
+    (applied?'Applied in this example':'Preview')+' · '+(swap?'Both keyboards now have Option to the left of Command.':'Both keys send Command. Option is missing from this pair.')
+  applyPreview.onclick=()=>{
+    if(original){previewEdit('replace');return}
+    previewEdit(kind,true)
+    undoPreview.focus({preventScroll:true})
+  }
+}
+for(const button of editButtons)button.onclick=()=>previewEdit(button.dataset.edit)
+undoPreview.onclick=()=>{
+  previewEdit('original')
+  editButtons[0].focus({preventScroll:true})
+}
+previewEdit('replace')

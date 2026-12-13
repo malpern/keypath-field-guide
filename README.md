@@ -1,19 +1,37 @@
-# The keyboard field guide
+# KeyPath Field Guide
 
-[Read the field guide](https://malpern.github.io/keypath-field-guide/) · [Pattern atlas](https://malpern.github.io/keypath-field-guide/#atlas) · [Themes](https://malpern.github.io/keypath-field-guide/#themes) · [Compare two tools](https://malpern.github.io/keypath-field-guide/#compare/via/power) · [KeyPath priorities](https://malpern.github.io/keypath-field-guide/#priorities)
+[Tap and hold](https://malpern.github.io/keypath-field-guide/) · [Mapper](https://malpern.github.io/keypath-field-guide/mapper/) · [User research](https://malpern.github.io/keypath-field-guide/research/)
 
-A December 2026 design study of 20 graphical remappers and keyboard configurators. KeyPath 1.5.1 supplies the baseline. The product recommendations and practice exercises are editorial proposals.
+To read offline, download the repository and serve it locally with `python3 -m http.server 8000`. Open http://localhost:8000/. All functionality is local. Outbound reference links require a connection.
 
-## Local use
+## Give F a second job
 
-Open `index.html` in a browser. No build, network connection or account is needed to read the guide. GitHub Pages serves the root of the main branch. Hash routes support direct links to individual profiles and comparisons.
+Start with KeyPath 1.5.1 on Mac. The opening screenshot is the release’s [inspector snapshot](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testOverlay_WithInspectorOpen.overlay-with-inspector-open.png). The second image shows the [Home Row Mods pack](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/images/help/pack-detail-home-row-mods.png). The third is a first-run window capture in a disposable macOS guest on the Mini. The F sequence uses labeled diagrams based on the Mapper source and guides. Standalone modifier capture and saved state after clearing Hold remain unverified.
 
-## Editing
+Reproduce the matched task from a plain F on the base layer. Set left Control on hold, keep F on tap, inspect the edited board, then restore plain F through the editor. Do not flash a keyboard. Capture screen states at 1440 × 960.
 
-- `research.js` contains the profiles, comparative essays and recommendations.
-- `plates.js` lists image sizes and the source publication for each figure. The tool IDs join the two files.
-- `exhibits.js` and `exhibits.css` contain annotated comparisons, the pattern atlas and interactive studies. Screenshot coordinates are percentages of the original frame.
-- `app.js` renders the routes, including search, image viewer and interactive demonstrations.
-- `style.css`, `mark.svg` and `switch.svg` contain the visual system.
+- ZSA Oryx, default Voyager. Modify layout, F, held, search Ctrl, Left Ctrl, dismiss. Reopen and clear the held action.
+- UHK Agent, QWERTY for PC. F, Secondary role, LCtrl, Remap key. Reopen and change Secondary role to None, then remap.
+- Wootility 5.4.3, demo 60HE. Advanced Keys, Mod Tap, F, Continue. Put F in Tap and left Control in Hold. Inspect Tester and Done. Remove the binding from Active Advanced Keys. The Caps Lock preset is a separate trial.
+- Keymap Editor, ZMK demo. First document the existing Command hold. Replace the behavior with Key Press and set the key code to F for a matched baseline. Change to Mod/Tap, assign F to Tap and LCTRL to Hold, then Apply. To reverse, change to Key Press and inspect the remaining parameter before correcting it to F. Apply.
 
-Product names and interface images belong to their respective owners. Each figure links to the public documentation, repository or demonstration it illustrates. See [Sources and method](https://malpern.github.io/keypath-field-guide/#sources) for scope and credits. Font licenses are in `fonts/`.
+The comparison aligns selected decisions. The steps do not measure click counts. A repeated screen can carry two observations. The frame viewer includes intermediate states and separately labeled probes. The Tester capture used a browser-generated F press. No firmware or physical keyboard behavior was tested. The Bazecor and MoErgo excerpts are separate observations.
+
+## How much should Mapper show?
+
+[Compare the three layouts](https://malpern.github.io/keypath-field-guide/mapper/). The sketches share a local draft across layouts. They simplify the picker, use a fixed scope and offer example gestures and outputs. They do not call KeyPath or emulate Kanata. The published release snapshot, linked source, four matched tasks and other interface references are labeled separately. The 20 entries in mapper/evidence.js include screenshot credits and references to the matched frames.
+
+## What brings people to a keyboard remapper?
+
+[Explore the discussions](https://malpern.github.io/keypath-field-guide/research/) and [try the proposed swap](https://malpern.github.io/keypath-field-guide/mapper/#swap). The 26 selected questions from broad Mac searches and the 20 targeted examples serve different purposes. Only the former contribute to the interactive counts. This is qualitative evidence about user goals. It cannot estimate how frequently KeyPath users perform each task.
+
+The searchable entries live in research/discussions.js. Keep the row numbers stable for links from other studies. The CSV download mirrors the same records and includes the search phrases. All examples run in the page without touching the keyboard configuration.
+
+## Files
+
+- captures.js contains the observations and the camera coordinates on an 840 × 560 reference grid.
+- frames contains lossless WebP copies of the Mini's original editor captures. The screenshots belong to their respective creators. Source links are in the site's research notes.
+- study.js contains the comparison player, frame viewer and simulation. The simulation is independent of the remapping engine.
+- study.css and index.html contain the responsive layout and interactive keycap drawing. Font licenses are in fonts.
+
+Keep browser profiles, network archives, editor installations, and test outputs outside the site. GitHub Pages serves this directory at /keypath-field-guide/ from the main branch.

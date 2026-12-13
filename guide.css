@@ -1,0 +1,25 @@
+/* The guide’s three studies use the same chapter links above the title. */
+nav.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 clamp(16px, 2vw, 28px);
+  font: 600 15px/1.4 DM, system-ui, sans-serif;
+  color: #1b503e;
+}
+.chapters > * {
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+}
+.chapters a {
+  font-weight: inherit;
+  text-decoration: none;
+}
+.chapters [aria-current], .chapters a:hover {
+  color: #b93f16;
+  border-color: currentColor;
+}
+@media(max-width: 520px) {
+  nav.chapters {font-size: 14px; gap: 0 18px}
+}

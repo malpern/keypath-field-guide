@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What brings people to a keyboard remapper? · KeyPath Field Guide</title>
+<meta name="description" content="What 46 public discussions suggest for KeyPath’s Mac remapping panel. Explore the requests and try a keyboard-specific swap.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="research.css">
+<script src="discussions.js" defer></script><script src="research.js" defer></script>
+<link rel="stylesheet" href="../guide.css">
+</head><body>
+<header><a class="brand" href="../"><img src="../mark.svg" width="31" height="31" alt=""><b>KeyPath</b> Field Guide</a>
+<nav aria-label="In this study"><a href="#first">Findings</a><a href="#panel">Panel design</a><a href="#sources">46 discussions</a></nav></header>
+<main><section>
+<nav class="chapters" aria-label="Field guide"><a href="../">Tap &amp; hold</a><a href="../mapper/">Mapper</a><span aria-current="page">Research</span></nav>
+<h1>What brings people to a <em>keyboard remapper?</em></h1>
+<p class="lede">How common is a “simple remap”? In 26 selected Mac discussions, six requests were for one key to replace another. Ten more involved fixing a layout or swapping keys. That difference changes what belongs beside the two keycaps.</p>
+<div class="links"><a href="../mapper/#research">See what changes in Mapper →</a><a href="#sources">Browse 46 discussions ↓</a></div>
+<div class="box">
+<div class="flex"><small>26 selected threads from broad Mac searches</small><select id="audience" aria-label="Source for the comparison"><option value="all">All sources</option><option value="reddit">Reddit</option><option value="other">Apple &amp; Ask Different</option></select></div>
+<div class="tally" id="tally" aria-live="polite"></div>
+<div id="marks" aria-hidden="true"></div>
+<div class="options" role="group" aria-label="Definition of simple"><button data-cut="1">One replacement</button><button data-cut="2" aria-pressed="true">Include layout fixes</button><button data-cut="3">Include one-press actions</button></div>
+<p id="explain"></p>
+<p style="font-size:14px">Each square is one selected discussion. The letters match the groups below. These counts describe the sample only. The 20 targeted examples are excluded.</p></div>
+<div class="counts" id="counts"></div>
+<p class="muted">Select a group to see its discussions. The groups reflect the main request, even where someone described several changes.</p>
+</section>
+<section id="first"><div class="k">01 &nbsp; / &nbsp; The first edit</div><h2>Make the keyboard feel familiar.</h2>
+<p class="lede">Ten threads involved swaps or layout fixes. The appeal of a key-to-key editor is real, but a person making a swap may need two changes, a particular device and a way to verify both.</p>
+<div class="pair"><div><h3>Where the pair works</h3><p>A <a href="https://www.reddit.com/r/MacOS/comments/10hmkrq">Neovim user</a> wants Control on right Command. An <a href="https://apple.stackexchange.com/questions/283252/how-do-i-remap-a-key-in-macos-sierra-e-g-right-alt-to-right-control">Emacs user</a> wants Control on right Alt. Both can specify the result precisely. A separate <a href="https://www.reddit.com/r/mac/comments/1f01249/how_easy_or_hard_is_it_for_you_to_use_karabiner/">critique of Karabiner</a> explicitly asks for key capture to avoid hunting through menus.</p><p><strong>Keep</strong> the two keycaps. Let people press either key or click it on the keyboard. Label left and right explicitly.</p></div>
+<div><h3>Where a pair falls short</h3><p>A <a href="https://www.reddit.com/r/mac/comments/1jipz6t/swap_alt_win_keys_on_windows_keyboard_so_that_alt/">new Mac owner</a> wants their ergonomic keyboard to match a MacBook. Another <a href="https://apple.stackexchange.com/questions/94903/how-can-i-remap-keys-on-an-external-keyboard-but-keep-the-default-layout-on-the">specifically wants the laptop left alone</a>. A third <a href="https://apple.stackexchange.com/questions/9585/permanently-swapping-option-and-command-keys-on-a-non-apple-keyboard">loses the swap on reconnect</a>.</p><p><strong>Test</strong> a Swap command near the pair. Preview both directions and name the affected keyboard. A swap should undo as one edit. Keep ordinary replacement one-way.</p><a class="jump" href="../mapper/#swap">Try a swap on an external keyboard →</a></div></div>
+</section>
+<section id="preserve"><div class="k">02 &nbsp; / &nbsp; Why the task matters more than the label</div><h2>Same problem. Different gesture.</h2>
+<div class="pair"><div><small>Broken A &nbsp; · &nbsp; <a href="https://www.reddit.com/r/MacOS/comments/cm5cw6/how_can_i_remap_a_key/">Reddit ↗</a></small><h3>Give another key the letter A.</h3><p>A stuck A led someone to consider sacrificing a less important key like Caps Lock. Picking the broken key from the on-screen keyboard matters here.</p></div>
+<div><small>Broken F &nbsp; · &nbsp; <a href="https://apple.stackexchange.com/questions/402999/how-to-remap-a-single-key">Ask Different ↗</a></small><h3>Make two taps of A produce F.</h3><p>A different person wanted a temporary fix while preserving A. The new behavior needs a visible way to preserve the old one.</p><a class="jump" href="../mapper/?example=broken#lab">Inspect the double tap in Mapper →</a></div></div>
+<p class="lede">A newcomer to the editor may already have a sophisticated goal. One <a href="https://www.reddit.com/r/Karabiner/comments/1v9xrdv/caps_lock_hyper_key_caps_lock_if_alone/">Karabiner beginner</a> wanted ordinary Caps Lock on tap and a navigation modifier on hold. Another <a href="https://www.reddit.com/r/Karabiner/comments/1j2ocnb">first-time user</a> wanted a spare key to tile a window.</p>
+</section>
+<section id="panel"><div class="k">03 &nbsp; / &nbsp; Beyond the first edit</div><h2>What should stay visible?</h2>
+<div class="findings">
+<div><h3>The result</h3><p><a href="https://www.reddit.com/r/MacOS/comments/1rinxbc/assign_f16_to_open_calculator_on_macos/">Opening Calculator</a>, <a href="https://www.reddit.com/r/mac/comments/171h6yw">typing braces</a> and <a href="https://www.reddit.com/r/macapps/comments/19aidwk">sending Command-Space</a> each start from one key. Keep direct entry and offer a single search across output types.</p><a class="jump" href="../mapper/?example=calculator#lab">Try F16 → Calculator</a></div>
+<div><h3>What still works</h3><p>A <a href="https://talk.macpowerusers.com/t/how-to-turn-on-caps-lock-when-using-hyperkey-on-karabiner/33317">Hyper user</a> could no longer find Caps Lock. A <a href="https://www.reddit.com/r/Karabiner/comments/1ii4twm/help_with_complex_modifications_shift_caps_lock/">three-way mapping</a> needs Tap, Hold and Shift. Show each active assignment in the current scope. Leave unused gestures behind Add behavior.</p><a class="jump" href="../mapper/?example=rich#lab">Inspect three assignments</a></div>
+<div><h3>How it feels</h3><p><a href="https://www.reddit.com/r/ErgoMechKeyboards/comments/1tp6j33/hrm_and_delay/">Delayed letters</a> and <a href="https://www.reddit.com/r/ErgoMechKeyboards/comments/1he023n">accidental modifiers</a> can make a technically correct setup unusable. Offer a place to rehearse normal typing and a deliberate hold. Show timing adjustments when needed.</p><a class="jump" href="../#prototype">Rehearse a hold</a></div>
+</div>
+<p class="muted">These are design hypotheses. The posts establish needs and failure modes. They don’t compare the usability of KeyPath’s proposed layouts.</p></section>
+
+<section id="sources"><div class="k">04 &nbsp; / &nbsp; Source notebook</div><h2>Read the requests.</h2>
+<p>32 Reddit discussions, 7 Ask Different questions, 4 Apple Community threads and 3 Mac Power Users discussions. Each entry includes a design implication for KeyPath. Follow the source link for the original context.</p>
+<p><a class="jump" download href="discussions.csv">Download all 46 entries and search queries (CSV) ↓</a></p><details id="method"><summary>How I selected and coded these examples</summary>
+<p>I searched the public web on December 13, 2026. I selected 26 distinct questions from five broad Mac searches, including older discussions. I looked for concrete desired behavior and counted one primary goal per thread. I skipped tutorials, promotions, duplicate results, comments as independent votes and ambiguous requests without a clear goal. I chose examples for their relevance. I used no random sampling or date cutoff. A post about an older OS describes a need at the time it was written.</p>
+<ul><li>site:apple.stackexchange.com Mac remap key keyboard how do I remap</li><li>site:discussions.apple.com Mac keyboard remap keys how to remap</li><li>site:reddit.com/r/mac Mac keyboard remap keys help remapping</li><li>site:reddit.com/r/macOS keyboard remapping keys mac how to remap</li><li>site:reddit.com/r/macapps looking for app remapping keys keyboard mac</li></ul>
+<p>Groups A through D are exclusive editorial judgments. A requires one direct replacement with no explicit extra condition. B includes fixing several positions, swaps and keyboard-specific layouts, even when the implementation is complicated. C includes a key that launches an app, sends a shortcut or produces a particular character. D includes app exceptions, modified input shortcuts, repeated taps or held behavior. A keypad period could reasonably move from C to A, bringing A to 7 of 26. A swap plus disabling dictation in B is a mixed request.</p>
+<p>I selected 20 further examples from targeted searches for alternative phrasing, particular tools and difficult cases. E, F and G illustrate needs. The searches deliberately seek those cases. Each search phrase is in the accompanying CSV. Search engines sometimes returned results outside the requested community.</p>
+<p>Power users, public English-language support seekers and people with unresolved problems are easier to find than satisfied users. Searching for “remap” can also overrepresent direct replacements and miss people searching for “open calculator” or “switch windows.” The posters’ experience level is generally unknown. A new Mac owner can be an experienced keyboard user. I only describe experience when the author supplied it.</p>
+<p>40 threads opened directly. Six are labeled “Indexed text” because I could read the request in search results only. I counted each thread once regardless of votes. The sample contains no KeyPath usage data. The question is which jobs deserve a good path through the editor. Their relative frequency among actual users remains open.</p>
+</details>
+<div class="controls"><select id="group" aria-label="Filter discussions by group"><option value="">All 46 discussions</option><option value="ABCD">Broad searches · 26</option><option value="EFG">Targeted examples · 20</option></select><select id="sites" aria-label="Filter by source"><option value="all">All communities</option><option value="reddit">Reddit</option><option value="other">Other sites</option></select><input id="find" type="search" aria-label="Find a discussion" placeholder="Try Caps Lock or timing"><button id="reset">Reset filters</button><output id="found" aria-live="polite"></output></div>
+<div id="list"></div>
+</section></main><footer><a href="../">← Give F a second job</a><a href="../mapper/#research">Design decisions</a><a href="#">Back to top ↑</a></footer>
+</body></html>
