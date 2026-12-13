@@ -322,3 +322,9 @@ $('#holdTest').onclick=()=>demo('hold')
 $('#chordTest').onclick=()=>demo('pair')
 window.addEventListener('blur',()=>{if(active){cancelPress();say('Press canceled.')}artStop()})
 sync()
+
+function openPracticeLink(){
+  if(location.hash==='#prototype')$('#prototype').open=true
+}
+window.addEventListener('hashchange',openPracticeLink)
+openPracticeLink()

@@ -1,0 +1,133 @@
+/* Use the release image in two places. The introduction shows the untouched
+   inspector. The proposal keeps the keyboard as its selection surface. */
+.heroShot .picture {aspect-ratio:1.18;box-shadow:0 5px 20px #153e3014}
+.heroShot img {width:366.6%;position:absolute;right:0;top:0}
+.heroShot figcaption {text-align:center}
+#lab h2 {margin-bottom:20px}
+#examples {display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 18px}
+#examples button {padding:9px 16px;flex:initial;font-size:15px}
+.trial {border-radius:20px;background:#183b32;color:#fff;padding:22px 25px 14px}
+.taskline,.tester,.footline,.inspectorTools,.compareControls {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.taskline {padding:0 0 20px}
+.taskline b {display:block;color:white;line-height:1.22;font-size:21px;letter-spacing:-.02em}
+.taskline span {display:block;color:#deede5;font-size:15px;margin-top:5px}
+.trial>div:not(.overlay) button {min-height:34px;color:white;padding:6px 11px;border:1px solid #ffffff5c;border-radius:8px;font:550 14px DM,sans-serif}
+.trial>div:not(.overlay) button:hover {background:#ffffff17}
+.taskline button {flex-shrink:0}
+.overlay {display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,31vw,374px);background:#e5e5e5;align-items:start;border-radius:13px;box-shadow:0 10px 30px #05161236,inset 0 0 0 1px #ffffff5a;color:#242429;font:14px/1.33 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.boardArea {align-self:center;padding:0 0 0 3px}
+#board {position:relative;aspect-ratio:1135/491;overflow:hidden;container-type:inline-size;border-radius:13px}
+#board img {position:absolute;left:0;top:0;width:158.5903%;pointer-events:none}
+#board button {position:absolute;border-radius:0.85cqw;color:#d7e1ed;font:600 1.85cqw system-ui,sans-serif}
+#board button:focus-visible,#board button:hover {outline:2px solid #4689d8;outline-offset:0}
+#board [aria-pressed=true] {box-shadow:0 0 0 2.5px #007aff,0 0 0 4px #ffffffce;background:#007aff26}
+#board button span {position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#122748;color:#b7d8ff;overflow:hidden;font-size:1.5cqw;overflow-wrap:anywhere}
+#board button i {position:absolute;right:3%;top:1%;font:700 1.45cqw/1.2 system-ui;color:#e8bfff;background:#302142;border-radius:4px;padding:0 .2cqw}
+.inspector {padding:10px 18px 12px;border-left:1px solid #1414140b;min-width:0;min-height:375px}
+.inspector button,.inspector select {color:#005cba;font-size:13px;font-weight:500}
+.inspector button:disabled {color:#53535b;opacity:.65}
+.inspector button:hover:not(:disabled) {color:#00418b;text-decoration:underline}
+.inspectorTools {position:relative;justify-content:center;min-height:30px}
+.mapperIcons {width:82px;height:28px;background:url(../frames/k0.webp) -1510px -29px no-repeat}
+.inspectorTools #undo {position:absolute;right:0;min-height:32px}
+#mapper {text-align:center}
+#mapper .scope {padding:10px 2px 14px}
+.scope select {border:none;background:transparent;font-weight:550;max-width:62%}
+.kpPair {display:grid;grid-template-columns:100px 52px 100px;align-items:center;justify-content:center;justify-items:center;row-gap:3px;margin-bottom:8px}
+.kpPair>span {font-size:13px;color:#494950;font-weight:500}
+.kpPair>span:nth-child(2) {font-size:24px;color:#676767;font-weight:400}
+.kpPair #action,.kpPair #restore {font-size:12px;min-height:30px;padding:0}
+.kpPair #restore {font-size:18px;color:#5c5c61;width:100%}
+.face {display:grid;place-items:center;width:100px;height:100px;position:relative;border-radius:10px;background:#141414;box-shadow:0 -2px 5px #0004;color:#c7d2e2;font-size:42px;line-height:1.05;letter-spacing:-.025em;font-weight:550}
+.face img {position:absolute;inset:-10%;width:120%;height:120%;clip-path:inset(8.4% round 10px)}
+.face span {position:absolute;bottom:9%;font-size:12px;font-weight:500;letter-spacing:0;color:#d5deea}
+.face[data-size=word] {font-size:26px}
+.face[data-size=long],.face.listening {font-size:16px;overflow-wrap:anywhere;padding:4px}
+.face.listening {background:#007aff;color:white}
+.kpPair button:hover .face {outline:2px solid #0784ff}
+#mapper .rows {position:relative;max-height:144px;overflow:auto;background:#f5f5f6;border-color:#cbcbcd;scrollbar-width:thin}
+#mapper [data-gesture] {color:#202125;min-height:36px;font-size:13px;grid-template-columns:13px 34% 1fr;overflow-wrap:anywhere}
+#mapper .row:has([aria-pressed=true]) {background:#d4e7fd}
+#mapper .row [data-gesture]:only-child {margin-right:0}
+#mapper .row {gap:0}
+#mapper strong {color:inherit}
+#mapper .row i,.inherited {display:block;font-size:11px;font-style:normal;font-weight:400;color:#515359}
+#mapper #add {display:inline-block;margin:3px 8px 0 0}
+#timing {margin-left:10px;padding:8px 4px}
+#delay:not([hidden]) {display:flex;font-size:12px;gap:6px;align-items:center;justify-content:space-between}
+#delay input {min-width:0;flex:1}
+#overrides {margin:0 0 6px}
+.tester {justify-content:flex-start;margin:20px 0 16px;flex-wrap:wrap;gap:10px;font-size:15px}
+.tester strong {color:white}
+#presses {display:flex;flex-wrap:wrap;gap:6px}
+#preview {color:#e3f4e4;margin-left:auto;overflow-wrap:anywhere}
+.footline {font-size:13px;color:#c1d6cc;border-top:1px solid #ffffff38;padding-top:9px}
+.trial .footline #reset {border:none;padding-inline:2px;flex-shrink:0}
+#lab .reading {margin:24px 0 0;max-width:80ch;min-height:0;color:var(--ink);font-size:18px}
+#lab .small {max-width:92ch}
+.compareControls {border-block:1px solid var(--line);margin:38px 0;padding:30px 0;gap:38px}
+.compareControls label {display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.compareControls>div:last-child {min-width:290px}
+#comparison {max-width:100%;padding:6px;font-size:15px;color:var(--ink)}
+#choose {max-height:94dvh}
+#choose::backdrop {background:#102d231c}
+#options {max-height:min(56dvh,340px)}
+#options button {min-height:36px;padding:8px}
+#options button i {width:6px;height:6px;border-radius:50%;background:#007aff;display:inline-block}
+#chooseTitle {overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+  #choose[open] {animation:pop-in .16s ease-out}
+  @keyframes pop-in {from{opacity:0;transform:scale(.97)}}
+  .face {transition:transform .12s}
+  button:active .face {transform:scale(.96)}
+}
+@media(max-width:1050px){
+  .trial {padding:16px 14px 9px}
+  #preview {margin-left:0}
+}
+@media(max-width:820px){
+  .overlay {grid-template-columns:1fr}
+  .inspector {border-left:0;border-top:1px solid #0001;min-height:0;margin:0 auto;width:min(100%,386px);padding:6px 14px 10px}
+  .boardArea {padding:0 3px}
+  #examples button {font-size:14px;padding:7px 11px}
+  .compareControls {display:block}
+  .compareControls>div:last-child {min-width:0;margin-top:16px}
+  #mapper [data-gesture] {min-height:42px}
+  #mapper .rows {max-height:162px}
+  #mapper .scope {padding:4px 1px 10px}
+  .heroShot {max-width:470px;margin:auto;width:100%}
+  #preview {width:100%}
+}
+@media(max-width:540px){
+  .trial {padding:12px 7px 6px;border-radius:14px}
+  #lab .trial {margin-inline:-2vw}
+  .taskline {padding:0 5px 12px;display:block}
+  .taskline b {font-size:17px}
+  .taskline span,.tester,.footline {font-size:13px}
+  #examples {gap:5px;margin:17px 0 12px}
+  #examples button {font-size:13px;padding:5px 10px}
+  .trial .taskline #begin {padding:4px 0;border:none;text-decoration:underline;text-underline-offset:3px}
+  .face {width:76px;height:76px;font-size:34px}
+  .face span {bottom:6%;font-size:11px}
+  .face[data-size=long] {font-size:13px}
+  .kpPair {grid-template-columns:100px 38px 100px;margin-bottom:4px}
+  .inspector {padding-inline:9px}
+  #mapper [data-gesture] {grid-template-columns:12px 32% 1fr;font-size:12px}
+  #mapper .row {padding-right:4px}
+  .footline,.tester {margin:8px 4px 0;gap:6px}
+  .footline {font-size:11px}
+  #choose::backdrop {background:#142d2457}
+}
+
+.homeMods {display:block;margin:7px auto 0;width:100%;aspect-ratio:454/29;background:url(../frames/k0.webp) 98.37% 75.97% / 396.48% auto no-repeat;border-radius:6px}
+.homeMods:hover {filter:brightness(.96)}
+#rehearsal {position:relative;background:#f7faf6;color:#223b35;padding:6px 11px;border-radius:6px;font:14px/20px Plex,monospace}
+#rehearsal span {border-right:2px solid #007aff}
+#rehearsal.up span {border:none}
+#rehearsal.up div:first-child {border-left:2px solid #007aff}
+@media(max-width:540px){
+  #rehearsal:not([hidden]) {display:flex;flex-direction:column}
+  #presses button {min-height:40px}
+  #mapper .clear {min-height:40px}
+  #rehearsal {width:100%}
+}

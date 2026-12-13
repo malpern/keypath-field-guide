@@ -94,3 +94,9 @@ code{font:500 .82em var(--mono)}
 #again{font:550 .81rem DM;color:#145697;min-height:37px}
 #practice.up.typed i{transform:translateX(1ch)}
 .fieldnote{max-width:78ch;margin:0 0 30px;border-left:2px solid var(--orange);padding-left:18px}
+
+#prototype {margin-top:0;padding-block:0}
+#prototype>summary {padding-block:22px}
+#prototype .chapter {padding-top:20px}
+#prototype .intro {color:#d1dfd7}
+#prototype .under {color:var(--paper)}

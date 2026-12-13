@@ -19,7 +19,7 @@ The comparison aligns selected decisions. The steps do not measure click counts.
 
 ## How much should Mapper show?
 
-[Compare the three layouts](https://malpern.github.io/keypath-field-guide/mapper/). The sketches share a local draft across layouts. They simplify the picker, use a fixed scope and offer example gestures and outputs. They do not call KeyPath or emulate Kanata. The published release snapshot, linked source, four matched tasks and other interface references are labeled separately. The 20 entries in mapper/evidence.js include screenshot credits and references to the matched frames.
+[Read the Mapper study](https://malpern.github.io/keypath-field-guide/mapper/) before [trying the redesign](https://malpern.github.io/keypath-field-guide/mapper/#lab). The interactive overlay uses the actual keyboard and toolbar from frames/k0.webp, the [Caps Lock snapshot](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testMapperInputKeycap_CapsLockWide.mapper-input-capslock.png) and a simulated inspector. The sketches share an in-memory draft across layouts, including Safari overrides. Switching examples resets the draft. The browser neither calls KeyPath nor emulates Kanata. The published release snapshot, linked source, four matched tasks and other interface references are labeled separately. The 20 entries in mapper/evidence.js include screenshot credits and references to the matched frames.
 
 ## What brings people to a keyboard remapper?
 

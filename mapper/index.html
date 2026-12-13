@@ -2,74 +2,27 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How much should Mapper show? · KeyPath Field Guide</title>
-<meta name="description" content="Three versions of one Mac inspector, an audit of 20 keyboard editors and a proposal for progressive disclosure in KeyPath.">
+<meta name="description" content="Explore KeyPath’s remapping panel, compare 20 editors and try a redesign on the Mac keyboard.">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="mapper.css">
 <script defer src="evidence.js"></script><script defer src="mapper.js"></script>
 <link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="proposal.css">
 </head><body id="top">
-<a class="skip" href="#lab">Skip to the prototype</a>
-<header><div class="wrap mast"><a class="brand" href="../"><img src="../mark.svg" alt="" width="31" height="31"><b>KeyPath</b> Field Guide</a><nav aria-label="In this study"><a href="#lab">Try it</a><a href="#research">User needs</a><a href="#today">Today</a><a href="#audit">20 editors</a><a href="#mac">macOS</a></nav></div></header>
+<a class="skip" href="#today">Skip to the current interface</a>
+<header><div class="wrap mast"><a class="brand" href="../"><img src="../mark.svg" alt="" width="31" height="31"><b>KeyPath</b> Field Guide</a><nav aria-label="In this study"><a href="#today">Today</a><a href="#audit">20 editors</a><a href="#research">Research</a><a href="#mac">macOS</a><a href="#lab">Redesign</a></nav></div></header>
 <main>
-<section class="wrap hero" id="lab">
+<section class="wrap hero">
 <div class="lead">
 <nav class="chapters" aria-label="Field guide"><a href="../">Tap &amp; hold</a><span aria-current="page">Mapper</span><a href="../research/">Research</a></nav>
 <h1>How much should<br>Mapper <em>show?</em></h1>
-<p class="dek">Keep the two keycaps for the first edit. Once F has a second job, show both assignments. Leave unused gestures in <strong>Add behavior</strong>.</p>
-<p>Choose an example and switch layouts. Can you tell what the key does without opening a menu?</p>
-<div class="scenarios" role="group" aria-label="Load an example">
-<button data-demo="plain">One remap</button><button data-demo="dual" aria-pressed="true">Tap + hold</button><button data-demo="rich">Three jobs</button>
-<button data-demo="calculator">F16 opens Calculator</button><button data-demo="broken">Double tap A for F</button>
+<p class="dek">You’ve given F a second job. When you come back tomorrow, can you see what a tap does and what a hold does?</p>
+<p>Start with the panel that ships today. Then see how 20 editors handle that question and try the proposed design.</p>
+<a class="fieldJump" href="#today">Look inside KeyPath ↓</a>
 </div>
-<div class="reading" aria-live="polite" id="reading"></div>
-<a class="fieldJump" href="#research">How 46 discussions shape this panel ↓</a>
-</div>
-<div class="study">
-<div class="modes" role="group" aria-label="Inspector layout"><button data-mode="pair">Current pair</button><button data-mode="full">All options</button><button data-mode="active" aria-pressed="true">Assigned only</button></div>
-<div class="desk">
-<div class="panel">
-<div class="toolbar"><span class="lights" aria-hidden="true"></span><strong>Key Mapper</strong><span>Base</span></div>
-<div id="mapper"></div>
-<div class="bar"><button id="undo" disabled>↶ Undo</button><button id="reset">Reset example</button></div>
-</div>
-</div>
-<div class="small" id="hint">Interactive sketches · Sample actions, fixed scope. Nothing changes on your Mac.</div>
-<div role="status" class="sr" id="live"></div>
-</div></section>
-<section id="research" class="wrap chapter">
-<div class="tag">Field notes &nbsp; / &nbsp; 46 public discussions</div>
-<h2>One pair works until you need a swap.</h2>
-<p class="dek">Of 26 requests from broad Mac searches, six asked to replace one key with another. Ten more involved swaps or layout fixes. That makes a strong case for keeping the pair and testing a way to change both keys together.</p>
-<p>These examples tell us what can go wrong. They can’t establish how often KeyPath users run into it. <a href="../research/">Explore the counts and 20 additional examples →</a></p>
-<div class="two swapStudy">
-<div class="copy">
-<h3>Make my external keyboard match my MacBook.</h3>
-<p>A <a href="../research/#request-9">new Mac owner</a> wanted to keep an ergonomic keyboard. Another <a href="../research/#request-15">wanted the laptop left alone</a>. The physical order matters here. On this PC keyboard, Windows sits to the left of Alt. On the MacBook, Option sits to the left of Command.</p>
-<p><b>Try Replace.</b> Sending Command from Alt leaves two Command keys in this pair. Now choose <b>Swap</b>. The second line explains where Option goes. The laptop stays the same. Apply the swap and undo it to restore both keys.</p>
-<p><b>My recommendation</b> · Keep replacement as the default. Offer Swap when both sides are keys. Show the keyboard name, preview both directions and undo them together. If a key already has a custom action, show what would be overwritten first.</p>
-</div>
-<div>
-<div class="desk swapDesk" id="swap">
-<div class="panel">
-<div class="toolbar"><span class="lights" aria-hidden="true"></span><strong>Key Mapper</strong><span>Draft</span></div>
-<div class="scope"><span>Applies to</span><b>External keyboard only</b></div>
-<div class="modes" role="group" aria-label="Preview edit type"><button data-edit="replace" aria-pressed="true">Replace</button><button data-edit="swap" aria-pressed="false">Swap</button></div>
-<div class="miniBoard"><div><span class="cap">Win</span><span id="winOut">⌘ Command</span></div><div><span class="cap">Alt</span><span id="altOut">⌘ Command</span></div><span class="space" aria-label="Space bar">Space</span></div>
-<div class="directions"><span>Alt → Command</span><span id="reverse">Win → Command (unchanged)</span></div>
-<div class="builtIn"><span>MacBook</span><b>⌥ Option &nbsp; ⌘ Command</b></div>
-<div class="bar"><button id="undoPreview" disabled>↶ Undo</button><button id="applyPreview">Apply replacement</button></div>
-</div>
-</div>
-<p id="swapStatus" role="status" class="small">Preview · Both keys send Command. Option is missing from this pair.</p>
-<p class="small">Proposed interaction · Changes stay in this example.</p>
-</div>
-</div>
-<h3 class="subhead">Three more decisions for the panel</h3>
-<div class="columns nextTests">
-<article><span class="tag">Keep · Direct entry</span><h3>Press a key or pick it.</h3><p>A <a href="../research/#request-27">Karabiner user</a> describes hunting through menus. Someone else wants to <a href="../research/#request-1">work around a stuck A</a>. Make pressing a key the fastest path and keep the on-screen keyboard available when a key is broken.</p><a class="jump" href="#today">See KeyPath today ↓</a></article>
-<article><span class="tag">Improve · Output search</span><h3>One press can launch an app.</h3><p><a href="../research/#request-29">F16 opens Calculator</a>. <a href="../research/#request-28">F18 types a brace</a>. Both fit one pair. Keep apps and symbols in the first search, alongside shortcuts and system actions. Try searching for “brace” in Choose action.</p><a class="jump" href="?example=calculator#lab">Try F16 → Calculator ↑</a></article>
-<article><span class="tag">Show · Existing actions</span><h3>Preserve the original tap.</h3><p>Someone with a <a href="../research/#request-25">broken F</a> wanted to type it by double-tapping A. A <a href="../research/#request-36">Karabiner beginner</a> wanted to keep Caps Lock while adding a hold. Show every assigned behavior. Make it safe to remove just the extra one.</p><a class="jump" href="?example=broken#lab">Try A with a double tap ↑</a></article>
-</div>
-</section>
+<figure class="heroShot">
+<button class="picture" data-img="../frames/k0.webp" data-label="KeyPath 1.5.1 · Original overlay and Mapper. Select the image to zoom."><img src="../frames/k0.webp" alt="Current KeyPath Mapper. Two black A keycaps, with Tap and Keystroke underneath."></button>
+<figcaption>KeyPath 1.5.1 · Mapper detail. Select for the full overlay.</figcaption>
+</figure></section>
 <section class="wrap chapter" id="today">
 <div class="tag">01 &nbsp; / &nbsp; The starting point · KeyPath 1.5.1</div>
 <h2>What the dot tells you.</h2>
@@ -81,19 +34,17 @@
 <div class="copy">
 <h3>Yes, there’s an indicator.</h3>
 <p>Open the <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Overlay/OverlayMapperSection%2BAppMappingIndicators.swift#L95-L133">behavior picker</a>. The checkmark follows the behavior you’re editing. A five-point accent dot marks another configured behavior. With Tap selected, a dot by Hold means it has an assignment. It can’t tell you whether that assignment is Control or a navigation layer.</p>
-<p>Close the picker and Mapper shows a single output. The <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/guides/layers.md#read-multiple-actions-on-one-key">keyboard overlay</a> can show a purple hold legend and explain both actions on hover. That’s good for scanning a whole keyboard. When editing one key, give the same answer in words with no hover required.</p>
-<h3>Keep one editor. Show its other assignments.</h3>
-<p>Keep the hold legend on the keyboard. For more behaviors than fit, add a small “+1” for the extra assignment. In Mapper, the list below the keycaps doubles as a selector. Choose <strong>Hold → Control</strong> to edit it in the existing pair. Tap stays legible. Repeating two large keycaps for every behavior would spend scarce height showing the same source over and over.</p>
-<a class="jump" href="#lab" id="inspect">Open the current picker on F ↑</a>
+<p>Close the picker and Mapper shows a single output. The <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/guides/layers.md#read-multiple-actions-on-one-key">keyboard overlay</a> can show a purple hold legend and explain both actions on hover. That’s good for scanning a whole keyboard. In the inspector, the second action takes another click to read.</p>
+<a class="jump" href="../#compare">Follow F through the current editor →</a>
 </div></div></section>
 <section class="wrap chapter" id="choices">
 <div class="tag">02 &nbsp; / &nbsp; The first edit</div>
 <h2>One job can still be launching Mail.</h2>
-<p class="dek">Caps Lock → Escape and Caps Lock → Open Mail each need one assignment. Tap F → F and Hold F → Control need two. Let the number of assignments determine when the panel grows.</p>
+<p class="dek">Caps Lock → Escape and Caps Lock → Open Mail each need one assignment. Tap F → F and Hold F → Control need two. A complex output and a second gesture create different demands on the editor.</p>
 <div class="columns">
-<article><span>01 &nbsp; When</span><h3>Make Tap the default.</h3><p>The <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Overlay/OverlayMapperSection.swift#L279-L363">input picker</a> combines Tap, Hold, Shift and Combo with app and sometimes keyboard conditions. Selecting Tap can open another choice for the tap count.</p><p><b>Change</b> · Keep Tap on the first pair. Put unused triggers under Add behavior. Start a combo by asking for the other key. Show timing only if the chosen gesture needs it.</p></article>
-<article><span>02 &nbsp; What</span><h3>Keep actions easy to find.</h3><p>KeyPath already offers <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Overlay/OverlayMapperSection%2BSystemActionGroups.swift#L23-L200">presets and drill-down pages</a>. Its <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Components/OutputActionSearch.swift#L40-L59">search</a> covers key presets, system actions and known apps.</p><p><b>Change</b> · Keep recording on the output key. Label the adjacent picker “Choose action”. Search across categories, including symbols. Keep keys, system actions and apps one level away. Group URL, folder and script choices under More.</p></article>
-<article><span>03 &nbsp; Where</span><h3>Give scope its own line.</h3><p>“Open Safari” and “Only in Safari” answer different questions. The first changes what F does. The second limits when it happens.</p><p><b>Change</b> · Show Everywhere or the active app and device above the assignments. List effective behaviors in this context. Mark inherited values and summarize other overrides by count. Open one scope at a time to avoid a stack of mutually exclusive rules.</p></article>
+<article><span>01 &nbsp; When</span><h3>Which gesture?</h3><p>The <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Overlay/OverlayMapperSection.swift#L279-L363">input picker</a> combines Tap, Hold, Shift and Combo with app and sometimes keyboard conditions. Selecting Tap can open another choice for the tap count.</p></article>
+<article><span>02 &nbsp; What</span><h3>Which action?</h3><p>KeyPath already offers <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Overlay/OverlayMapperSection%2BSystemActionGroups.swift#L23-L200">presets and drill-down pages</a>. Its <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Components/OutputActionSearch.swift#L40-L59">search</a> covers key presets, system actions and known apps.</p></article>
+<article><span>03 &nbsp; Where</span><h3>Which context?</h3><p>“Open Safari” and “Only in Safari” answer different questions. The first changes what F does. The second limits when it happens.</p></article>
 </div>
 <h3 class="subhead">Three ways to choose an output</h3>
 <div class="columns pickers">
@@ -107,7 +58,7 @@
 <figcaption><a href="https://docs.moergo.com/layout-editor-guide/layout-editing/">MoErgo</a> · Search and browse together</figcaption>
 <p>A filter helps when I know the name of a key. In KeyPath I’d extend that idea to symbols so I can search for “em dash” without knowing how to type it. Borrow MoErgo’s filter and preview. Show the key palette when someone picks Keys.</p></figure>
 </div>
-<div class="exercise"><b>Try a first edit</b><span>Load a single remap. Open Choose action and search for “Mail”, “volume” or “dash”. Then add a hold. Notice which choices disappear once you’ve used them.</span><a href="#lab" id="trySimple">Load one remap ↑</a></div>
+
 </section>
 <section id="patterns"><div class="wrap chapter">
 <div class="tag">03 &nbsp; / &nbsp; Three ways to handle the second job</div>
@@ -125,7 +76,19 @@
 <div class="tablehead"><span>Editor</span><span>First edit</span><span>On return</span></div>
 <div id="entries"></div>
 <p class="small">“Matched task” marks the four captured add-and-remove sequences. “Documented” uses guides and interface images. “Related task” covers a different problem, such as an action sequence or depth threshold. A missing view is marked as unverified. None of these counts measure how people use KeyPath.</p></section>
-<section class="wrap chapter" id="mac"><div class="tag">05 &nbsp; / &nbsp; The macOS decision</div>
+<section id="research" class="wrap chapter">
+<div class="tag">05 &nbsp; / &nbsp; 46 public discussions</div>
+<h2>One pair works until you need a swap.</h2>
+<p class="dek">Of 26 requests from broad Mac searches, six asked to replace one key with another. Ten more involved swaps or layout fixes. Sending Command from Alt leaves the Windows key sending Command too. Where did Option go?</p>
+<p>These examples tell us what can go wrong. They can’t establish how often KeyPath users run into it. <a href="../research/">Explore the counts and 20 additional examples →</a></p>
+<h3 class="subhead">Three requests that look simple at first</h3>
+<div class="columns nextTests">
+<article><span class="tag">Input</span><h3>Press a key or pick it.</h3><p>A <a href="../research/#request-27">Karabiner user</a> describes hunting through menus. Someone else wants to <a href="../research/#request-1">work around a stuck A</a>. Recording is quick for the first person. The second needs a way to select a key without pressing it.</p></article>
+<article><span class="tag">Output</span><h3>One press can launch an app.</h3><p><a href="../research/#request-29">F16 opens Calculator</a>. <a href="../research/#request-28">F18 types a brace</a>. Both fit one pair. The question is whether a person looking for a brace knows where it lives.</p></article>
+<article><span class="tag">Gestures</span><h3>Preserve the original tap.</h3><p>Someone with a <a href="../research/#request-25">broken F</a> wanted to type it by double-tapping A. A <a href="../research/#request-36">Karabiner beginner</a> wanted to keep Caps Lock while adding a hold. In both cases, losing the ordinary tap would defeat the purpose.</p></article>
+</div>
+</section>
+<section class="wrap chapter" id="mac"><div class="tag">06 &nbsp; / &nbsp; The macOS decision</div>
 <h2>Keep the pair. Show the assignments.</h2>
 <div class="two">
 <div class="copy"><h3>What Apple’s guidance supports</h3>
@@ -134,8 +97,62 @@
 <p>Apple describes <a href="https://developer.apple.com/design/human-interface-guidelines/panels">inspectors</a> as contextual. My interpretation for KeyPath is one selected key, its current scope and a short list of assignments. Apple doesn’t prescribe that layout.</p></div>
 <div class="copy"><h3>How I’d build it on Mac</h3>
 <p>Keep the source and output in a single editor. With two or more behaviors, insert a compact native list beneath it, including the ordinary tap even when unchanged. Use stable row identities. Selecting a row changes the pair in place. Limit height and scroll the list on small screens, with a visible total.</p>
-<p>Use a labeled <code>Menu</code> for Add behavior, a searchable popover for outputs and a <code>DisclosureGroup</code> for timing. Reuse the <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Rules/HomeRowModsCollectionView%2BPopovers.swift#L10-L52">Home Row Mods picker</a> for modifiers. Show only valid outputs. Keep Clear Hold Only local. If a pack owns it, name the pack and preview the consequence first.</p>
+<p>Use a labeled <code>Menu</code> for Add behavior, a searchable popover for outputs and a <code>DisclosureGroup</code> for timing. Reuse the <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Sources/KeyPathAppKit/UI/Rules/HomeRowModsCollectionView%2BPopovers.swift#L10-L52">Home Row Mods picker</a> for modifiers. Show only valid outputs. Keep the action to clear a hold beside its row. If a pack owns it, name the pack and preview the consequence first.</p>
 <p>Support arrows, Return and Escape. Read “F, Hold, Control, selected” in VoiceOver. Pair <a href="https://developer.apple.com/design/human-interface-guidelines/color">color with text</a>, return focus after dismissal, honor Reduce Motion and undo the whole edit. Animated insertion should explain what changed.</p></div>
+</div>
+</section>
+<section class="wrap chapter" id="lab">
+<div class="tag">07 &nbsp; / &nbsp; Interactive proposal</div>
+<h2>One pair. <em>Room for a second job.</em></h2>
+<p class="dek">Start with Caps Lock as Escape. Then choose <strong>Tap + hold</strong>. The keycaps keep their place. Two lines appear below them so you can change Control without losing F.</p>
+<div id="examples" class="scenarios" role="group" aria-label="Load an example">
+<button data-demo="plain">Simple remap</button><button data-demo="dual">Tap + hold</button><button data-demo="rich">Three actions</button><button data-demo="broken">Double tap</button><button data-demo="calculator">Launch an app</button>
+</div>
+<div class="trial">
+<div class="taskline"><div><b id="goal"></b><span id="instruction"></span></div><button id="begin">Start from scratch</button></div>
+<div class="overlay">
+<div class="boardArea"><div id="board" role="group" aria-label="Select an input key from KeyPath’s keyboard"><img src="../frames/k0.webp" alt=""></div></div>
+<div class="inspector">
+<div class="inspectorTools"><div class="mapperIcons" aria-hidden="true"></div><button id="undo" disabled>↶ Undo</button></div>
+<div id="mapper"></div>
+<button class="homeMods" data-img="../frames/k9.webp" data-label="Home Row Mods · KeyPath’s existing pack, shown for context. This screenshot does not modify the example." aria-label="View the original Home Row Mods pack screenshot"></button>
+</div>
+</div>
+<div class="tester"><strong>Try it</strong><div id="presses"></div><output id="preview" aria-live="polite"></output><div id="rehearsal" hidden aria-hidden="true"><div>open a menu</div><div><span></span>ind a shortcut</div></div></div>
+<div class="footline"><span>Interactive mockup · Changes stay in this page.</span><button id="reset">Reset example</button></div>
+</div>
+<div class="reading" aria-live="polite" id="reading"></div>
+<div role="status" class="sr" id="live"></div>
+<p class="small">The keyboard, toolbar, Home Row Mods shortcut and <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testMapperInputKeycap_CapsLockWide.mapper-input-capslock.png">Caps Lock keycap</a> come from KeyPath’s release snapshots. The editable controls and key legends are simulated. Try it previews sample outputs without running Kanata. The gear is shown for context. On a phone, the keyboard sits above the panel.</p>
+<div class="columns principles"><article><h3>When you press</h3><p>Choose <b>Tap + hold</b>, then <b>Start from scratch</b>. Open Add behavior, choose Hold and pick Control. The four modifiers come from KeyPath’s own Home Row Mods picker. Timing appears only after the hold exists.</p></article><article><h3>What it does</h3><p>Choose <b>Launch an app</b>. Search for “brace” under Choose action. F16 can now type a symbol. Both tasks need one tap, so the panel stays the same size. The output key still records a shortcut.</p></article><article><h3>Where it works</h3><p>Choose <b>Three actions</b>. Switch Everywhere to Safari. Select Double tap and choose another app. Only that row loses its Inherited label. Switch back to Everywhere and check that Mail is still there.</p></article></div>
+<div class="compareControls"><div><h3>Keep one editor. Show its other assignments.</h3>
+<p>Keep the hold legend on the keyboard. For more behaviors than fit, add a small “+1” for the extra assignment. In Mapper, the list below the keycaps doubles as a selector. Choose <strong>Hold → Control</strong> to edit it in the existing pair. Tap stays legible. Repeating two large keycaps for every behavior would spend scarce height showing the same source over and over.</p>
+</div>
+<div><label for="comparison">Compare the same assignments</label>
+<select id="comparison"><option value="active">Proposed · Assigned only</option><option value="pair">Current pattern · One at a time</option><option value="full">Alternative · All options</option></select>
+<p class="small">Change the layout, then look above. The current pattern isolates the picker behavior. See the <a href="#today">original screenshot</a> for exact appearance.</p></div></div>
+<div class="two swapStudy">
+<div class="copy">
+<h3>Make my external keyboard match my MacBook.</h3>
+<p>A <a href="../research/#request-9">new Mac owner</a> wanted to keep an ergonomic keyboard. Another <a href="../research/#request-15">wanted the laptop left alone</a>. The physical order matters here. On this PC keyboard, Windows sits to the left of Alt. On the MacBook, Option sits to the left of Command.</p>
+<p><b>Try Replace.</b> Sending Command from Alt leaves two Command keys in this pair. Now choose <b>Swap</b>. The second line explains where Option goes. The laptop stays the same. Apply the swap and undo it to restore both keys.</p>
+<p><b>My recommendation</b> · Keep replacement as the default. Offer Swap when both sides are keys. Show the keyboard name, preview both directions and undo them together. If a key already has a custom action, show what would be overwritten first.</p>
+</div>
+<div>
+<div class="desk swapDesk" id="swap">
+<div class="panel">
+<div class="toolbar"><strong>Modifier preview</strong><span>Draft</span></div>
+<div class="scope"><span>Applies to</span><b>External keyboard only</b></div>
+<div class="modes" role="group" aria-label="Preview edit type"><button data-edit="replace" aria-pressed="true">Replace</button><button data-edit="swap" aria-pressed="false">Swap</button></div>
+<div class="miniBoard"><div><span class="cap">Win</span><span id="winOut">⌘ Command</span></div><div><span class="cap">Alt</span><span id="altOut">⌘ Command</span></div><span class="space" aria-label="Space bar">Space</span></div>
+<div class="directions"><span>Alt → Command</span><span id="reverse">Win → Command (unchanged)</span></div>
+<div class="builtIn"><span>MacBook</span><b>⌥ Option &nbsp; ⌘ Command</b></div>
+<div class="bar"><button id="undoPreview" disabled>↶ Undo</button><button id="applyPreview">Apply replacement</button></div>
+</div>
+</div>
+<p id="swapStatus" role="status" class="small">Preview · Both keys send Command. Option is missing from this pair.</p>
+<p class="small">Separate swap study · The built-in keyboard stays unchanged.</p>
+</div>
 </div>
 <div class="test"><h3>What would change this recommendation?</h3>
 <p>The <a href="../research/#method">discussion sample</a> can’t establish which edits dominate. Someone may install KeyPath to fix one key. Someone else may install it specifically to try home row modifiers, then make dozens of small corrections. Counting every edit would give the second person far more weight.</p>
