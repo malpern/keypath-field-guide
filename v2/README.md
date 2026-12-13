@@ -2,7 +2,7 @@
 
 [Read Volume 2](https://malpern.github.io/keypath-field-guide/v2/) · [Volume 1](https://malpern.github.io/keypath-field-guide/)
 
-To read offline, download this directory. Open index.html directly. All functionality is local. Outbound reference links require a connection.
+To read offline, download the repository including plates.js and images at the root. Open index.html directly. All functionality is local. Outbound reference links require a connection.
 
 ## Study 01 · Give F a second job
 
@@ -16,6 +16,10 @@ Reproduce the matched task from a plain F on the base layer. Set left Control on
 - Keymap Editor, ZMK demo. First document the existing Command hold. Replace the behavior with Key Press and set the key code to F for a matched baseline. Change to Mod/Tap, assign F to Tap and LCTRL to Hold, then Apply. To reverse, change to Key Press and inspect the remaining parameter before correcting it to F. Apply.
 
 The comparison aligns selected decisions. The steps do not measure click counts. A repeated screen can carry two observations. The frame viewer includes intermediate states and separately labeled probes. The Tester capture used a browser-generated F press. No firmware or physical keyboard behavior was tested. The Bazecor and MoErgo excerpts are separate observations.
+
+## Study 02 · How much should Mapper show?
+
+[Compare the three layouts](https://malpern.github.io/keypath-field-guide/v2/mapper/). The sketches share a local draft across layouts. They simplify the picker, use a fixed scope and offer example gestures and outputs. They do not call KeyPath or emulate Kanata. The published release snapshot, linked source, four matched tasks and other interface references are labeled separately. The 20 entries in mapper/evidence.js reuse the original image sources in plates.js and the matched frames from Study 01.
 
 ## Files
 
