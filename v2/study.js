@@ -1,19 +1,44 @@
 const $ = selector => document.querySelector(selector)
 const $$ = selector => Array.from(document.querySelectorAll(selector))
-const ids = ['o','w','u','f']
+const ids = ['k','o','w','u','f']
 let firstPlay=true
-let pair=['o','w'], task='setup', step=1, zoom=true, timer
+let pair=['k','o'], task='setup', step=0, zoom=true, timer
 const byId = new Map(Object.values(books).flatMap(book=>book.rows.map(row=>[row[0],{book,row}])))
 const frame = id => byId.get(id).row
 const pathFor = id => 'frames/'+id+'.webp'
+// These are labeled teaching diagrams. Only k0 is a release screenshot.
+function keyDiagram(id){
+ const stepNumber=Number(id.slice(1))
+ const label=(x,y,s,size=22,fill='#37433e',weight=520,anchor='middle')=>
+   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Helvetica Neue,Arial,sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${s}</text>`
+ const box=(x,y,w,h,r,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`
+ const cap=(x,y,key,accent)=>box(x-75,y-71,150,150,17,'#b3b8b2')+box(x-75,y-75,150,150,17,accent?'#184c3c':'#202025')+label(x,y+20,key,58,'#fafbff',550)
+ const note=(x,y,s)=>box(x-96,y-32,192,47,22,'#ffe2c9')+label(x,y,s,25,'#9c330e',600)
+ let view=''
+ if([1,2,3,4,6].includes(stepNumber)){
+ const tap=stepNumber===1, record=stepNumber===3,clear=stepNumber===6
+ view=cap(248,245,'F')+label(420,261,'→',54)+cap(592,245,tap?'F':record?'•••':stepNumber===2?'+':'⌃',record)+
+ (stepNumber<=2?note(248,378,tap?'Tap ⌄':'Hold ⌄'):label(248,378,'Hold ⌄',27))+
+ (clear?note(420,378,'↺'):label(420,378,'↺',29))+
+ label(592,378,record?'Record':'Keystroke ⌄',25)
+ }else if(stepNumber===7){
+ view=label(420,186,'Clear Mapping',29,'#192f28',620)+box(205,211,430,56,12,'#1b503e')+label(420,248,'Clear Hold Only',27,'white',600)+label(420,311,'Clear All for “F”',24)+label(420,369,'Clear All Custom Mappings',24,'#9c330e')
+ }else{
+ const has=stepNumber===5
+ view=cap(230,274,'F')+(has?label(281,245,'⌃',35,'#d4a1ff',600):'')+box(351,185,338,180,24,'white')+label(390,244,'Tap',26,'#52625a',500,'start')+label(651,244,'f',27,'#192f28',650,'end')+box(390,270,260,1,0,'#c7cec2')+label(390,321,'Hold',26,'#52625a',500,'start')+label(651,321,has?'Control':'—',27,'#192f28',650,'end')
+ }
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 560" width="1440" height="960">${box(0,0,840,560,0,'#e5e7e3')}${view}</svg>`).replaceAll("'",'%27')
+}
+const visualFor=id=>/^k[1-8]$/.test(id)?keyDiagram(id):pathFor(id)
+
 const still = (id,caption) => {
   const [key,desc,x,y,w,h,width] = frame(id)
   const size=zoom?(id==='u3'&&step===3?491:width):840, viewH=size/2
   const left=Math.min(840-size,Math.max(0,(id==='u3'&&step===3?370:x)-size/2))
   const top=Math.min(560-viewH,Math.max(0,y-viewH/2))
-  return `<button class="shot ${zoom?'crop':'wide'}" data-id="${id}" aria-label="Enlarge ${byId.get(id).book.name}. ${caption||desc}">
+  return `<button class="shot ${/^k[1-8]$/.test(id)?"diagramShot ":""}${zoom?'crop':'wide'}" data-id="${id}" aria-label="Enlarge ${byId.get(id).book.name}. ${caption||desc}">
   <span class="film" style="width:${84000/size}%;left:${-left*100/size}%;top:${-top*100/viewH}%">
-    <img src="${pathFor(key)}" alt="${caption||desc}" width="1440" height="960">
+    <img src="${visualFor(key)}" alt="${caption||desc}" width="1440" height="960">
     <span class="focus" style="width:${w/8.4}%;height:${h/5.6}%;left:${(x-w/2)/8.4}%;top:${(y-h/2)/5.6}%"></span>
   </span><span class="expand">⤢</span></button>`
 }
@@ -61,7 +86,10 @@ function render(){
    a.querySelector('.explain').textContent=caption
    roles(a,id)
  })
- $('#take').innerHTML='<b>'+t.names[step]+'</b><span>'+t.lessons[step]+'</span>'
+ const peer=pair.find(x=>x!=='k')
+ const takeaway=pair.includes('k')?lessonsForKeyPath[peer][step+(task==='restore'?5:0)]:t.lessons[step]+' <button class="under" id="returnKP">Compare '+books[pair[1]].name+' with KeyPath →</button>'
+ $('#take').innerHTML='<b>'+(pair.includes('k')?'KeyPath · '+t.names[step]:t.names[step])+'</b><span>'+takeaway+'</span>'
+ if($('#returnKP'))$('#returnKP').onclick=()=>{stop();pair[0]='k';render();$('.pair select').focus()}
  $('#zoom').textContent=zoom?'Show full screens':'Focus on the edit'
 }
 function stop(){clearInterval(timer); timer=null; $('#play').textContent=step===tasks[task].names.length-1?'↻ Replay':'▶ Play'}
@@ -78,17 +106,20 @@ $('#play').onclick=()=>{
  timer=setInterval(()=>{step++;render();if(step===tasks[task].names.length-1)stop()},4800)
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+$('#nativeShot').innerHTML=still('k0')
+$('#packShot').innerHTML=still('k9')
+$('#nativeCaption').innerHTML='Key Mapper · <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testOverlay_WithInspectorOpen.overlay-with-inspector-open.png">Release snapshot</a>. This example uses A. The same Tap menu sits under F when you select it.'
 makePair();render()
 $('#matrix').innerHTML='<div class="row heading"><span>Editor</span><span>First decision</span><span>Original letter</span><span>Return to plain F</span></div>'+ids.map(id=>{
  const book=books[id]
- return `<div class="row"><strong>${book.name}</strong>${book.matrix.map((v,i)=>`<button class="cell" data-editor="${id}" data-step="${i}" title="Compare this moment"><small>${['Start','Tap','Restore'][i]}</small>${v} <span>↗</span></button>`).join('')}<p>${book.insight}</p></div>`
+ return `<div class="row ${id==="k"?"kp":""}"><strong>${book.name}</strong>${book.matrix.map((v,i)=>`<button class="cell" data-editor="${id}" data-step="${i}" title="Compare this moment"><small>${['Start','Tap','Restore'][i]}</small>${v} <span>↗</span></button>`).join('')}<p>${book.insight}</p></div>`
 }).join('')
 $$('.cell').forEach(el=>el.onclick=()=>{
  const {editor:id,step:s}=el.dataset
  task=s==='2'?'restore':'setup'
- pair=[id,({o:'w',w:'o',f:'u',u:'f'})[id]]
+ pair=['k',id==='k'?'o':id]
  go(s==='0'?0:1)
- $('#compare').scrollIntoView();$('.pair select').focus({preventScroll:true})
+ $('#compare').scrollIntoView();$$('.pair select')[1].focus({preventScroll:true})
 })
 function exhibit(where,items){
  const box=$(where)
@@ -106,7 +137,7 @@ function exhibit(where,items){
 exhibit('#counter',[['Existing hold','z4','ZMK · Changing Command to Control left F in the tap field.'],['Plain letter','f3','ZMK · Changing Key Press to Mod/Tap moved F to Hold.'],['Reverse','f11','ZMK · Switching back kept Control. I had to reselect F.']])
 exhibit('#preset',[['Custom','w7','Wootility · A new custom binding starts with a blank Tap field.'],['Preset','wp1','Wootility · A preset keeps Caps on tap and adds Fn 2 on hold.']])
 exhibit('#teach',[['After choosing','o4','Oryx · Home-row advice appears once the assignment makes it relevant.'],['While trying','w13','Wootility · The tester records a released F beside the binding.']])
-$('#sourceList').innerHTML=ids.map(id=>{const b=books[id];return `<div><a href="${b.url}">${b.name} ↗</a><button class="under" data-id="${b.rows[0][0]}">${b.rows.length} frames →</button></div>`}).join('')
+$('#sourceList').innerHTML=ids.map(id=>{const b=books[id];return `<div><a href="${b.url}">${b.name} ↗</a><button class="under" data-id="${b.rows[0][0]}">${id==="k"?"2 images + diagrams":b.rows.length+" frames"} →</button></div>`}).join('')
 $('#extra').innerHTML=['b2','m1'].map(id=>'<div>'+still(id)+'<a href="'+byId.get(id).book.url+'">'+byId.get(id).book.name+' ↗</a></div>').join('')
 const dlg=$('#light')
 let book, pos
@@ -117,8 +148,8 @@ function resetScale(){
 function showFrame(delta=0){
  pos+=delta;resetScale()
  const [id,description]=book.rows[pos]
- $('#lightTitle').textContent=book.name+' · '+(pos+1)+' / '+book.rows.length
- $('#full img').src=pathFor(id);$('#full img').alt=description
+ $('#lightTitle').textContent=book.name+(book===books.k?(pos===0?' · Release snapshot':pos===9?' · Pack screenshot':' · Diagram'):'')+' · '+(pos+1)+' / '+book.rows.length
+ $('#full img').src=visualFor(id);$('#full img').alt=description
  $('#caption').textContent=description
  $('#backFrame').disabled=!pos
  $('#nextFrame').disabled=pos===book.rows.length-1
@@ -191,7 +222,24 @@ function cancelPress(){
  clearTimeout(holdTimer);clearTimeout(exampleTimer)
  active=false;held=false;mainKey.classList.remove('pressed');$('#meter').className='';legends()
 }
+let bothVisible=true
+function displayRows(){
+ const editingHold=$('#slot').value==='Hold'
+ $('#slotLabel').hidden=bothVisible
+ $('#tap').parentElement.hidden=!bothVisible&&editingHold
+ $('#hold').parentElement.hidden=!bothVisible&&!editingHold
+ $('#summary').hidden=!bothVisible
+ $('#remove').hidden=!bothVisible&&!editingHold
+ $$('#layout button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(bothVisible))))
+}
+$$('#layout button').forEach((b,i)=>b.onclick=()=>{
+ bothVisible=Boolean(i)
+ if(!bothVisible)$('#slot').value=rule.hold?'Hold':'Tap'
+ displayRows()
+})
+$('#slot').onchange=displayRows
 function sync(){
+ displayRows()
  cancelPress()
  $('#tap').value=rule.tap;$('#hold').value=rule.hold
  const name=rule.hold||'Plain key',dirty=rule.tap!==saved.tap||rule.hold!==saved.hold
@@ -199,8 +247,8 @@ function sync(){
  $('#summary').textContent='Tap F for '+rule.tap+'. '+(rule.hold?'Hold F for '+(name==='Arrows'?'arrow keys':name)+'.':'Add a hold to give F a second job.')
  $('#remove').disabled=!rule.hold;$('#undo').disabled=!historyStack.length;$('#save').disabled=!dirty
  $('#dirty').textContent=dirty?'Unsaved draft':'Saved in demo'
- $('#chordTest').disabled=!rule.hold;$('#chordTest').textContent=name==='Arrows'?'Hold F + J':'Hold F + C'
- say(rule.hold?'Try a tap, then hold F and press '+(name==='Arrows'?'J.':'C.'):'Tap F or choose a hold action.')
+ $('#chordTest').disabled=!rule.hold;$('#chordTest').textContent=name==='Arrows'?'Hold F + J':'Hold F + P'
+ say(rule.hold?'Try a tap, then hold F and press '+(name==='Arrows'?'J.':'P.'):'Tap F or choose a hold action.')
 }
 function modify(change){historyStack.push({...rule});rule={...rule,...change};sync()}
 $('#tap').onchange=e=>modify({tap:e.target.value})
@@ -208,7 +256,7 @@ $('#hold').onchange=e=>{modify({hold:e.target.value});mainKey.focus({preventScro
 $('#remove').onclick=()=>{modify({hold:''});say('Hold removed. Tap still sends '+rule.tap+'.')}
 $('#undo').onclick=()=>{if(historyStack.length){rule=historyStack.pop();sync();say('Undid last edit. '+$('#summary').textContent)}}
 $('#save').onclick=()=>{saved={...rule};sync();say('Saved for this demo until reload.')}
-$('#reset').onclick=()=>{rule={...initial};saved={...initial};historyStack=[];sync()}
+$('#reset').onclick=()=>{bothVisible=true;rule={...initial};saved={...initial};historyStack=[];sync()}
 function begin(){
  if(active)return
  cancelPress();active=true;output=''
@@ -229,7 +277,7 @@ function end(){
 function strike(k){
  if(active&&!held&&rule.hold){clearTimeout(holdTimer);activate()}
  if(!held){say(k+' → '+k.toLowerCase());return}
- output=rule.hold==='Arrows'?(dirs[k]?k+' → '+dirs[k]+' '+names[k]+' arrow':k+' → '+k.toLowerCase()):(rule.hold==='Command'?'⌘':'⌃')+k+(rule.hold==='Command'&&k==='C'?' · Copy':'')
+ output=rule.hold==='Arrows'?(dirs[k]?k+' → '+dirs[k]+' '+names[k]+' arrow':k+' → '+k.toLowerCase()):(rule.hold==='Command'?'⌘':'⌃')+k+(rule.hold==='Command'&&k==='C'?' · Copy':rule.hold==='Command'&&k==='P'?' · Print':'')
  say(output)
 }
 bindPress(mainKey,begin,end,()=>{if(active){cancelPress();say('Press canceled.')}})
@@ -249,7 +297,7 @@ function demo(action){
  cancelPress();begin()
  if(action==='tap'){exampleTimer=setTimeout(end,110);return}
  exampleTimer=setTimeout(()=>{
- if(action==='pair')strike(rule.hold==='Arrows'?'J':'C')
+ if(action==='pair')strike(rule.hold==='Arrows'?'J':'P')
  exampleTimer=setTimeout(end,1050)
  },delay+170)
 }

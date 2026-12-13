@@ -6,6 +6,8 @@ To read offline, download this directory. Open index.html directly. All function
 
 ## Study 01 · Give F a second job
 
+Start with KeyPath 1.5.1 on Mac. The opening screenshot is the release’s [inspector snapshot](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testOverlay_WithInspectorOpen.overlay-with-inspector-open.png). The second image shows the [Home Row Mods pack](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/images/help/pack-detail-home-row-mods.png). The F sequence uses labeled diagrams based on the Mapper source and guides. Standalone modifier capture and saved state after clearing Hold remain unverified.
+
 Reproduce the matched task from a plain F on the base layer. Set left Control on hold, keep F on tap, inspect the edited board, then restore plain F through the editor. Do not flash a keyboard. Capture screen states at 1440 × 960.
 
 - ZSA Oryx, default Voyager. Modify layout, F, held, search Ctrl, Left Ctrl, dismiss. Reopen and clear the held action.
@@ -13,7 +15,7 @@ Reproduce the matched task from a plain F on the base layer. Set left Control on
 - Wootility 5.4.3, demo 60HE. Advanced Keys, Mod Tap, F, Continue. Put F in Tap and left Control in Hold. Inspect Tester and Done. Remove the binding from Active Advanced Keys. The Caps Lock preset is a separate trial.
 - Keymap Editor, ZMK demo. First document the existing Command hold. Replace the behavior with Key Press and set the key code to F for a matched baseline. Change to Mod/Tap, assign F to Tap and LCTRL to Hold, then Apply. To reverse, change to Key Press and inspect the remaining parameter before correcting it to F. Apply.
 
-The comparison uses selected states, not event counts. A repeated screen can carry two observations. The frame viewer includes intermediate states and separately labeled probes. The Tester capture used a browser-generated F press. No firmware or physical keyboard behavior was tested. The Bazecor and MoErgo excerpts are separate observations.
+The comparison aligns selected decisions. The steps do not measure click counts. A repeated screen can carry two observations. The frame viewer includes intermediate states and separately labeled probes. The Tester capture used a browser-generated F press. No firmware or physical keyboard behavior was tested. The Bazecor and MoErgo excerpts are separate observations.
 
 ## Files
 

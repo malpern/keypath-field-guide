@@ -45,3 +45,44 @@ body:has(dialog[open]){overflow:hidden}dialog{width:min(94vw,1230px);max-height:
 .explain{min-height:4.6em;margin-top:10px}.scene .crop{max-height:none}.plate.down #cap{transform:translateY(10px)!important}
 @media(max-width:700px){.explain{min-height:0}.roles{padding:8px 0}.roles span{gap:5px}.roles strong{font-size:.7rem}.toolbar{padding-inline:3px}.eyebrow{letter-spacing:.04em}}
 @media(max-width:365px){.actions{gap:5px}.actions .solid{font-size:.75rem}.eyebrow{font-size:.6rem}.roles{font-size:.79rem}}
+
+/* The KeyPath walkthrough and editorial notes. */
+.baseline{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:5%;margin:28px 0 34px}
+#native{min-width:0}#native figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
+.route{margin:0;padding:0;list-style:none;counter-reset:route}
+.route li{position:relative;counter-increment:route;padding:12px 0 12px 41px;font-size:.98rem;text-wrap:pretty}
+.route li+li{border-top:1px solid var(--line)}
+.route li:before{content:counter(route,decimal-leading-zero);font:500 .81rem/1.9 var(--mono);color:var(--orange);position:absolute;left:0}
+code{font:500 .82em var(--mono)}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;border-top:1px solid var(--line);padding-top:25px}
+.verdict b{color:var(--pine);font:550 1.55rem/1.2 var(--book);letter-spacing:-.03em}
+.verdict p{margin-top:7px;font-size:.95rem;text-wrap:pretty}
+.row.kp{background:var(--tint);box-shadow:12px 0 var(--tint),-12px 0 var(--tint)}
+#take{margin-top:12px}#take span{max-width:86ch}
+#brief{max-width:88ch}
+#compare h2{font-size:clamp(2rem,4vw,3.42rem)}
+@media(max-width:900px){.baseline{gap:3%}.route li{font-size:.92rem;padding-left:32px}.verdict b{font-size:1.31rem}}
+@media(max-width:700px){.baseline,.verdict{grid-template-columns:1fr;gap:15px}.baseline{margin:19px 0}.verdict b{font-size:1.52rem}.verdict p{margin-top:3px}.route li{font-size:1rem}.row.kp{padding-inline:6px;box-shadow:6px 0 var(--tint),-6px 0 var(--tint)}#native figcaption{font-size:.8rem}}
+
+.recipe{padding:16px 20px;margin:-6px 0 30px;background:var(--tint);font-size:.93rem;border-left:3px solid var(--pine)}
+.diagramShot .focus{visibility:hidden}
+#nativeShot .film{width:336.45%!important;top:-40%!important;left:-236.45%!important}
+#nativeShot .focus{width:5%!important;height:11%!important;left:78.4%!important;top:57.3%!important}
+
+#viewer{display:flex;flex-direction:column}
+#take{order:1}
+.footnote{order:2}
+@media(max-width:700px){#take{order:0;margin:10px 0 3px}#take b{display:inline;margin-right:.7em}.pair{order:1}nav{font-size:.8rem}}
+@media(max-width:365px){nav{font-size:.72rem}}
+.inspector [hidden]{display:none}
+#layout{display:flex;width:100%;gap:0;padding:3px}
+#layout button{flex:1;font-size:.79rem;padding:7px 2px;min-height:34px;letter-spacing:-.02em}
+
+.packRoute{border-top:1px solid var(--line);padding-top:32px}
+.packRoute p{font-size:.96rem}
+.packRoute p+p{margin-top:12px}
+.packRoute figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
+.packRoute figure{min-width:0}
+#packShot .film{width:200%!important;top:-139%!important;left:0!important}
+#packShot .focus{width:10.6%!important;height:10.8%!important;left:37.2%!important;top:43.3%!important}
+#packShot .shot{background:#fff}
