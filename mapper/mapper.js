@@ -58,7 +58,7 @@ for(const {name,x,y,width,height} of keys){
   const b=document.createElement('button')
   b.dataset.key=name
   b.style.cssText=`left:${100*x/1135}%;top:${100*y/491}%;width:${100*width/1135}%;height:${100*height/491}%`
-  b.onclick=()=>recording==='output'?assign(selected,name):selectKey(name)
+  b.onclick=()=>recording?.kind==='output'?assign(recording.gesture,name,recording.partner):selectKey(name)
   board.append(b)
 }
 function updateBoard(){
@@ -98,7 +98,7 @@ function guidance(){
   let hint
   if(source!==key)hint='Select another key to inspect it. Each key keeps its own assignments until you reset or switch examples.'
   else if(scope!=='Everywhere')hint='Changes here affect Safari only. Return to Everywhere to check the original.'
-  else if(values.Tap!==target.Tap)hint='Choose action → '+(target.Tap.startsWith('Open ')?'Apps → ':'Keys → ')+target.Tap+'.'
+  else if(values.Tap!==target.Tap)hint=target.Tap==='Escape'?'Choose action → Escape. No behavior menu is needed.':'Choose action → search for “Calculator” and select Open Calculator.'
   else if(target.Hold&&values.Hold!==target.Hold)hint=values.Hold?'Select Hold, then choose Control.':'Add behavior → Hold → Control. Your tap stays in place.'
   else if(target['Double tap']&&target['Double tap']!==values['Double tap'])hint=(values['Double tap']?'Select Double tap and choose ':'Add behavior → Double tap → ')+target['Double tap']+'.'
   else if(demo==='plain')hint='Try a tap, then select the output key to record a different shortcut.'
@@ -151,8 +151,17 @@ function render(added=''){
   if(override)$('#overrides').onclick=()=>switchScope('Safari')
   $('#sourceKey').onclick=()=>listen('input')
   if(selected==='Hold')$('#record').setAttribute('aria-label','Choose a modifier or layer. Current hold is '+current)
-  $('#record').onclick=()=>selected==='Hold'?actions('Hold'):listen('output')
-  $('#action').onclick=()=>actions(selected)
+  $('#record').onclick=e=>{
+    if(selected!=='Hold')return listen('output')
+    openPicker(e.currentTarget)
+    actions('Hold')
+  }
+  $('#action').onclick=e=>{openPicker(e.currentTarget);actions(selected)}
+  for(const b of all('#action,#add,#current,#record[aria-label^="Choose"]')){
+    b.setAttribute('aria-haspopup','dialog')
+    b.setAttribute('aria-controls','choose')
+    b.setAttribute('aria-expanded','false')
+  }
   if(canClear(selected))$('#restore').onclick=()=>resetGesture(selected)
   $('#current')?.addEventListener('click',triggers)
   $('#add')?.addEventListener('click',triggers)
@@ -245,10 +254,10 @@ $('#comparison').onchange=e=>{layout=e.target.value;render();$('#examples').scro
 all('[data-demo]').forEach(b=>b.onclick=()=>loadExample(b.dataset.demo))
 
 // Only listen while a keycap is explicitly armed. The browser never sends an action to macOS.
-function listen(kind){
-  if(recording===kind){render();return}
+function listen(kind,gesture=selected,partner){
+  if(recording?.kind===kind){render();return}
   if(recording)render()
-  recording=kind
+  recording={kind,gesture,partner}
   const button=$(kind==='input'?'#sourceKey':'#record')
   button.focus({preventScroll:true})
   button.innerHTML='<span class="face listening">Press a key…</span>'
@@ -258,7 +267,7 @@ document.addEventListener('keydown',e=>{
   if(!recording)return
   if(e.key==='Tab'||e.key==='Escape'){
     if(e.key==='Escape')e.preventDefault()
-    const target=recording==='input'?'#sourceKey':'#record'
+    const target=recording?.kind==='input'?'#sourceKey':'#record'
     render()
     $(target).focus({preventScroll:true})
     return
@@ -266,8 +275,8 @@ document.addEventListener('keydown',e=>{
   if(['Shift','Control','Alt','Meta','Dead','Unidentified'].includes(e.key)||e.repeat)return
   e.preventDefault()
   const name=({' ':'Space',Enter:'Return',Backspace:'Delete'})[e.key]||(e.key.length===1?e.key.toUpperCase():e.key)
-  if(recording==='input')selectKey(name)
-  else assign(selected,(e.ctrlKey?'⌃':'')+(e.altKey?'⌥':'')+(e.shiftKey?'⇧':'')+(e.metaKey?'⌘':'')+name)
+  if(recording?.kind==='input')selectKey(name)
+  else assign(recording.gesture,(e.ctrlKey?'⌃':'')+(e.altKey?'⌥':'')+(e.shiftKey?'⇧':'')+(e.metaKey?'⌘':'')+name,recording.partner)
 })
 document.addEventListener('pointerdown',e=>{
   if(recording&&!e.target.closest('#board button,#sourceKey,#record')){
@@ -278,73 +287,212 @@ document.addEventListener('pointerdown',e=>{
   }
 })
 window.addEventListener('blur',()=>{if(recording)render()})
-choose.setAttribute('aria-labelledby','chooseTitle')
-$('#dismiss').onclick=()=>choose.close()
-function showChoices(title,markup){
-  $('#chooseTitle').textContent=title
-  $('#options').innerHTML=markup
-  if(!choose.open)choose.showModal()
-  $('#options').scrollTop=0
-  const box=$('.inspector').getBoundingClientRect()
-  const width=choose.offsetWidth
-  if(box.left>width+24){
-    choose.style.margin='0'
-    choose.style.left=box.left-width-8+'px'
-    choose.style.top=Math.max(8,Math.min(box.top,innerHeight-choose.offsetHeight-8))+'px'
-  }else choose.removeAttribute('style')
-  $('#options input, #options button')?.focus({preventScroll:true})
+// A single popover keeps the original key in view as the choices narrow.
+const pickerBack=$('#pickerBack')
+const pickerSearch=$('#pickerSearch')
+const options=$('#options')
+let anchor,backPage
+function placePicker(){
+  if(!choose.open)return
+  const bounds=$('.inspector').getBoundingClientRect()
+  const r=anchor.getBoundingClientRect()
+  const side=bounds.left>choose.offsetWidth+32 && innerWidth>820
+  choose.classList.toggle('side',side)
+  if(!side){choose.removeAttribute('style');return}
+  const target=r.top+r.height/2
+  // Keep the search field under the pointer when results narrow.
+  const room=Math.min(480,innerHeight-18)
+  const height=pickerSearch.hidden?choose.offsetHeight:room
+  const top=Math.max(8,Math.min(target-height/2,innerHeight-height-10))
+  choose.style.left=bounds.left-choose.offsetWidth-12+'px'
+  choose.style.top=top+'px'
+  choose.style.setProperty('--pointer',Math.max(18,Math.min(choose.offsetHeight-18,target-top))+'px')
 }
-window.addEventListener('resize',()=>choose.removeAttribute('style'))
-function edit(g){
-  if(!values[g]){
-    if(g!=='Combo')return actions(g)
-    const partners=['J','K','L','Space'].filter(k=>k!==source)
-    showChoices('Combine '+source+' with…',partners.map(k=>`<button data-partner="${k}">${k} ›</button>`).join(''))
-    all('[data-partner]').forEach(b=>b.onclick=()=>actions(g,b.dataset.partner))
+function openPicker(button){
+  anchor=button
+  anchor.setAttribute('aria-expanded','true')
+  anchor.focus({preventScroll:true})
+}
+choose.onclose=()=>anchor?.setAttribute('aria-expanded','false')
+$('#dismiss').onclick=()=>choose.close()
+window.addEventListener('resize',placePicker)
+window.addEventListener('scroll',placePicker,{passive:true})
+function showChoices(title,markup,back=null,search=false){
+  backPage=back
+  pickerBack.hidden=!back
+  pickerBack.onclick=back
+  $('#chooseTitle').textContent=title
+  pickerSearch.hidden=!search
+  pickerSearch.value=''
+  options.innerHTML=markup
+  options.style.minHeight=''
+  options.scrollTop=0
+  if(!choose.open)choose.showModal()
+  placePicker()
+  const target=search&&matchMedia('(pointer:fine)').matches?pickerSearch:options.querySelector('button')
+  target?.focus({preventScroll:true})
+}
+const arrow='<span class="disclose" aria-hidden="true">›</span>'
+const topic=text=>'<div class="topic">'+text+'</div>'
+const branch=(key,title,note='')=>`<button data-page="${key}"><span>${title}${note?'<span class="detailText">'+note+'</span>':''}</span>${arrow}</button>`
+const descriptions={
+  'Hold':'While the key is down',
+  'Double tap':'Press twice in a row',
+  'Triple tap':'Press three times in a row',
+  Shift:'Press with Shift',
+  Combo:'Press with another key'
+}
+function triggers(event){
+  openPicker(event.currentTarget)
+  const pair=layout==='pair'
+  function page(more=false){
+    const available=gestures.filter(g=>pair||!values[g])
+    const first=available.filter(g=>['Hold','Double tap'].includes(g))
+    const rest=available.filter(g=>!first.includes(g))
+    const nested=more&&first.length>0
+    const list=pair?available:nested||!first.length?rest:first
+    const lines=list.map(g=>{
+      const mark=g===selected?'✓':values[g]?'<i aria-label="configured"></i>':''
+      return `<button data-trigger="${g}"><span>${g}${pair?'':'<span class="detailText">'+descriptions[g]+'</span>'}</span>${pair?'<b>'+mark+'</b>':arrow}</button>`
+    }).join('')
+    const extra=!pair&&!more&&first.length&&rest.length?'<hr>'+branch('more','More behaviors',rest.join(' · ')):''
+    showChoices((pair?'Behavior':nested?'More behaviors':'Add behavior')+' · '+source,lines+extra,nested?()=>page():null)
+    const moreButton=$('[data-page="more"]')
+    if(moreButton)moreButton.onclick=()=>page(true)
+    all('[data-trigger]').forEach(b=>b.onclick=()=>edit(b.dataset.trigger,()=>page(more)))
+  }
+  page()
+}
+function edit(g,back){
+  if(values[g]){
+    choose.close()
+    selected=g
+    finish('Editing '+label(g)+' → '+values[g])
     return
   }
-  choose.close()
-  selected=g
-  finish('Editing '+label(g)+' → '+values[g])
-}
-function triggers(){
-  const pair=layout==='pair'
-  const candidates=gestures.filter(g=>pair||!values[g])
-  showChoices(pair?'Behavior':'Add behavior',candidates.map(g=>{
-    const mark=g===selected?'✓':values[g]&&(g!=='Tap'||values.Tap!==source)?'<i aria-label="configured"></i>':pair?'':'›'
-    return `<button data-trigger="${g}">${g} <b>${mark}</b></button>`
-  }).join(''))
-  all('[data-trigger]').forEach(b=>b.onclick=()=>edit(b.dataset.trigger))
-}
-function actions(g,partner){
-  const catalog=g==='Hold'?held:families
-  showChoices((partner?source+' + '+partner:label(g))+' · Choose action','<input type="search" aria-label="Search actions" placeholder="Search actions"><div id="cats"></div><div id="results"></div>')
-  const search=$('#options input')
-  function results(group){
-    const query=search.value.trim().toLowerCase()
-    const names=Object.keys(catalog)
-    $('#cats').innerHTML=query?'':names.map(name=>`<button aria-pressed="${group===name}">${name}</button>`).join('')
-    all('#cats button').forEach(b=>b.onclick=()=>{results(b.textContent);$('#cats [aria-pressed=true]').focus()})
-    const choices=query?names.flatMap(name=>catalog[name].filter(v=>(v+' '+name).toLowerCase().includes(query))):catalog[group]
-    $('#results').innerHTML=choices.map(v=>`<button data-value="${v}">${v} <b>${values[g]===v?'✓':symbol[v]||''}</b></button>`).join('')||'<p class="sub">No match in these example actions.</p>'
-    all('[data-value]').forEach(b=>b.onclick=()=>assign(g,b.dataset.value,partner))
-    $('#options').scrollTop=0
+  if(!back)openPicker($('[data-gesture="'+g+'"]'))
+  if(g!=='Combo')return actions(g,back)
+  function partners(){
+    const keys=['J','K','L','Space'].filter(k=>k!==source)
+    showChoices('Combine '+source+' with…',keys.map(k=>`<button data-partner="${k}">${k} ${arrow}</button>`).join(''),back)
+    all('[data-partner]').forEach(b=>b.onclick=()=>actions(g,partners,b.dataset.partner))
   }
-  const start=Object.keys(catalog).find(k=>catalog[k].includes(values[g]))||Object.keys(catalog)[0]
-  results(start)
-  search.oninput=()=>results(start)
-  search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#results button')?.click()}}
+  partners()
 }
+function actions(g,back=null,partner){
+  const isHold=g==='Hold'
+  const catalog=isHold?held:families
+  const title=(partner?source+' + '+partner:label(g)+' '+source)
+  const current=values[g]
+  const groups=Object.keys(catalog)
+  const output=(v,group='')=>`<button data-value="${safe(v)}"><span>${safe(v)}${group?'<span class="detailText">'+group+'</span>':''}</span><b>${current===v?'✓':symbol[v]||''}</b></button>`
+  const showList=group=>catalog[group].map(v=>output(v)).join('')
+  function browse(page='home'){
+    let content,name,previous
+    if(page==='home'){
+      name=title+' · Choose action'
+      previous=back
+      if(isHold){
+        content=topic('Modifiers')+showList('Modifiers')+'<hr>'+branch('Layers','Switch layer')
+      }else{
+        const common=['Escape','Tab','Return']
+        if(current&&current!==source&&!common.includes(current))common.unshift(current)
+        content=common.map(v=>output(v)).join('')+branch('Keys','All keys')+'<hr>'+
+          '<button data-record>Record a shortcut…</button>'+branch('browse','Browse actions','Apps, symbols, system actions and more')
+      }
+    }else if(page==='browse'){
+      name='Browse actions'
+      previous=()=>browse()
+      content=['Apps','Symbols','Shortcuts','System actions','More'].map(k=>branch(k,k,k==='More'?'Folders, URLs and scripts':'')).join('')
+    }else{
+      name=page==='Keys'?'All keys':page
+      previous=()=>browse(page==='Keys'||isHold?'home':'browse')
+      content=showList(page)
+    }
+    showChoices(name,content,previous,true)
+    pickerSearch.placeholder=isHold?'Find a modifier or layer':'Search all keys and actions'
+    function connect(){
+      all('[data-value]').forEach(b=>b.onclick=()=>assign(g,b.dataset.value,partner))
+      all('[data-page]').forEach(b=>b.onclick=()=>browse(b.dataset.page))
+      const record=$('[data-record]')
+      if(record)record.onclick=()=>{choose.close();listen('output',g,partner)}
+    }
+    connect()
+    const visibleHeight=options.offsetHeight
+    pickerSearch.oninput=()=>{
+      const q=pickerSearch.value.trim().toLowerCase()
+      options.style.minHeight=q?Math.min(visibleHeight,innerHeight*.46)+'px':''
+      const hits=groups.flatMap(k=>catalog[k].map(v=>({k,v}))).filter(({k,v})=>(v+' '+k+' '+(symbol[v]||'')).toLowerCase().includes(q))
+      const rank=v=>v.toLowerCase()===q?0:v.toLowerCase().startsWith(q)?1:2
+      hits.sort((a,b)=>rank(a.v)-rank(b.v))
+      options.innerHTML=q?hits.map(({k,v})=>output(v,k)).join('')||'<p class="sub">No matching example. Try another search.</p>':content
+      options.scrollTop=0
+      connect()
+      placePicker()
+    }
+  }
+  browse()
+}
+choose.addEventListener('cancel',e=>{
+  if(!pickerSearch.hidden&&pickerSearch.value){
+    e.preventDefault()
+    pickerSearch.value=''
+    pickerSearch.oninput()
+    pickerSearch.focus()
+  }
+})
 document.addEventListener('keydown',e=>{
+  if(choose.open){
+    if(e.target===pickerSearch&&e.key==='Enter'){
+      e.preventDefault()
+      const first=options.querySelector('button')
+      if(pickerSearch.value.trim())first?.click()
+      else first?.focus()
+      return
+    }
+    if(e.key==='ArrowLeft'&&backPage&&(e.target!==pickerSearch||!pickerSearch.value)){
+      e.preventDefault()
+      backPage()
+      return
+    }
+    if(e.key==='ArrowRight'&&e.target.closest('#options button')?.querySelector('.disclose')){
+      e.preventDefault()
+      e.target.closest('button').click()
+      return
+    }
+  }
   if(!['ArrowUp','ArrowDown'].includes(e.key))return
-  const targets=choose.open?all('[data-value],[data-trigger],[data-partner]'):all('[data-gesture]')
+  const targets=choose.open?all('#options button'):all('[data-gesture]')
   const index=targets.indexOf(document.activeElement)
-  if(!targets.length || (index<0 && !document.activeElement.matches('#options input')))return
+  if(!targets.length||(index<0&&document.activeElement!==pickerSearch))return
   e.preventDefault()
+  if(index<0){targets[e.key==='ArrowUp'?targets.length-1:0].focus();return}
+  if(index===0&&e.key==='ArrowUp'&&choose.open&&!pickerSearch.hidden){pickerSearch.focus();return}
   targets[(index+(e.key==='ArrowUp'?-1:1)+targets.length)%targets.length].focus()
 })
-const requestedExample=new URLSearchParams(location.search).get('example')
+const params=new URLSearchParams(location.search)
+const requestedExample=params.get('example')
+const menus={
+  keys:['plain','#action'],
+  behavior:['dual','#add'],
+  hold:['dual','#add','[data-trigger="Hold"]'],
+  apps:['calculator','#action','[data-page="browse"]','[data-page="Apps"]']
+}
+function tryMenu(id){
+  const [example,...steps]=menus[id]
+  loadExample(example,true)
+  const inspector=$('.inspector')
+  if(innerWidth>820&&innerHeight>=750)$('#examples').scrollIntoView({block:'start'})
+  else inspector.scrollIntoView({block:'center'})
+  for(const selector of steps)$(selector).click()
+  placePicker()
+}
 loadExample(Object.hasOwn(examples,requestedExample)?requestedExample:'plain')
+all('[data-menu]').forEach(b=>b.onclick=()=>tryMenu(b.dataset.menu))
+if(Object.hasOwn(menus,params.get('menu'))){
+  window.addEventListener('load',()=>requestAnimationFrame(()=>tryMenu(params.get('menu'))))
+}
+
 
 // Keep the screenshots and the claims about them together, even after filtering.
 groups.forEach((name,i)=>$('#filter').add(new Option(name,i)))

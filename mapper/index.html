@@ -105,6 +105,7 @@
 <div class="tag">07 &nbsp; / &nbsp; Interactive proposal</div>
 <h2>One pair. <em>Room for a second job.</em></h2>
 <p class="dek">Start with Caps Lock as Escape. Then choose <strong>Tap + hold</strong>. The keycaps keep their place. Two lines appear below them so you can change Control without losing F.</p>
+<a class="fieldJump" href="#menus">Explore the dropdowns ↓</a>
 <div id="examples" class="scenarios" role="group" aria-label="Load an example">
 <button data-demo="plain">Simple remap</button><button data-demo="dual">Tap + hold</button><button data-demo="rich">Three actions</button><button data-demo="broken">Double tap</button><button data-demo="calculator">Launch an app</button>
 </div>
@@ -124,6 +125,17 @@
 <div class="reading" aria-live="polite" id="reading"></div>
 <div role="status" class="sr" id="live"></div>
 <p class="small">The keyboard, toolbar, Home Row Mods shortcut and <a href="https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testMapperInputKeycap_CapsLockWide.mapper-input-capslock.png">Caps Lock keycap</a> come from KeyPath’s release snapshots. The editable controls and key legends are simulated. Try it previews sample outputs without running Kanata. The gear is shown for context. On a phone, the keyboard sits above the panel.</p>
+<div class="menuTour" id="menus">
+<div class="tag">Inside the dropdowns</div>
+<h3>Change a tap or add a gesture?</h3>
+<p>Tap is already selected. For a simple remap, press the output keycap to record a key or open <b>Choose action</b>. Use <b>Add behavior</b> only when the same key needs another job.</p>
+<div class="two">
+<article><h4>Choose action</h4><p>Escape, Tab and Return are one click away. Type “Mail” or “brace” to skip browsing. Open <b>Browse actions</b> to explore by category.</p>
+<button data-menu="keys">Open the key menu ↗</button><button data-menu="apps">Browse apps ↗</button></article>
+<article><h4>Add behavior</h4><p>Try <b>Hold</b> or <b>Double tap</b>. More behaviors reveals the other gestures. Hold offers four modifiers and a layer choice. Select Control to see both assignments on F.</p>
+<button data-menu="behavior">Open behaviors ↗</button><button data-menu="hold">See Hold choices ↗</button></article>
+</div><p class="small">Each button loads a fresh example above. Back returns one level. Escape clears a search or closes the picker. The mapping changes only when you choose an output.</p>
+</div>
 <div class="columns principles"><article><h3>When you press</h3><p>Choose <b>Tap + hold</b>, then <b>Start from scratch</b>. Open Add behavior, choose Hold and pick Control. The four modifiers come from KeyPath’s own Home Row Mods picker. Timing appears only after the hold exists.</p></article><article><h3>What it does</h3><p>Choose <b>Launch an app</b>. Search for “brace” under Choose action. F16 can now type a symbol. Both tasks need one tap, so the panel stays the same size. The output key still records a shortcut.</p></article><article><h3>Where it works</h3><p>Choose <b>Three actions</b>. Switch Everywhere to Safari. Select Double tap and choose another app. Only that row loses its Inherited label. Switch back to Everywhere and check that Mail is still there.</p></article></div>
 <div class="compareControls"><div><h3>Keep one editor. Show its other assignments.</h3>
 <p>Keep the hold legend on the keyboard. For more behaviors than fit, add a small “+1” for the extra assignment. In Mapper, the list below the keycaps doubles as a selector. Choose <strong>Hold → Control</strong> to edit it in the existing pair. Tap stays legible. Repeating two large keycaps for every behavior would spend scarce height showing the same source over and over.</p>
@@ -163,5 +175,9 @@
 </main>
 <footer><div class="wrap"><a href="../">← Give F a second job</a><a href="#top">Back to top ↑</a><a href="../research/">46 discussions →</a></div></footer>
 <dialog id="viewer"><form method="dialog"><button>Close ×</button></form><img alt=""><p></p></dialog>
-<dialog id="choose"><div class="dialogTop"><strong id="chooseTitle"></strong><button aria-label="Close picker" id="dismiss">×</button></div><div id="options"></div></dialog>
+<dialog id="choose" aria-labelledby="chooseTitle">
+<div class="dialogTop"><button id="pickerBack" aria-label="Back">‹ Back</button><strong id="chooseTitle" aria-live="polite"></strong><button aria-label="Close picker" id="dismiss">×</button></div>
+<input id="pickerSearch" type="search" aria-label="Search available actions" autocomplete="off" spellcheck="false">
+<div id="options"></div>
+</dialog>
 </body></html>

@@ -21,6 +21,8 @@ The comparison aligns selected decisions. The steps do not measure click counts.
 
 [Read the Mapper study](https://malpern.github.io/keypath-field-guide/mapper/) before [trying the redesign](https://malpern.github.io/keypath-field-guide/mapper/#lab). The interactive overlay uses the actual keyboard and toolbar from frames/k0.webp, the [Caps Lock snapshot](https://github.com/malpern-labs/KeyPath/blob/v1.5.1/Tests/KeyPathSnapshotTests/__Snapshots__/ScenarioSnapshotTests/testMapperInputKeycap_CapsLockWide.mapper-input-capslock.png) and a simulated inspector. The sketches share an in-memory draft across layouts, including Safari overrides. Switching examples resets the draft. The browser neither calls KeyPath nor emulates Kanata. The published release snapshot, linked source, four matched tasks and other interface references are labeled separately. The 20 entries in mapper/evidence.js include screenshot credits and references to the matched frames.
 
+[Try the menu examples](https://malpern.github.io/keypath-field-guide/mapper/#menus). The links with `?menu=keys`, `?menu=behavior`, `?menu=hold` and `?menu=apps` load a fresh draft with that menu open. The initial choices are suggestions to test. Discussion counts do not establish their popularity.
+
 ## What brings people to a keyboard remapper?
 
 [Explore the discussions](https://malpern.github.io/keypath-field-guide/research/) and [try the proposed swap](https://malpern.github.io/keypath-field-guide/mapper/#swap). The 26 selected questions from broad Mac searches and the 20 targeted examples serve different purposes. Only the former contribute to the interactive counts. This is qualitative evidence about user goals. It cannot estimate how frequently KeyPath users perform each task.
