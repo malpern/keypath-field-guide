@@ -51,6 +51,7 @@ function setupWalk(t){
  const [x,y,dx,dy,copy]=step?notes[step-1]:[0,0,100,100,cap(id,i)];
  const fit=Math.min(1,plates[id][i].w/plates[id][i].h/1.65);
  const k=step?Math.min(3.5,74/(dx*fit),65/(dy*Math.min(1,1.65/(plates[id][i].w/plates[id][i].h)))):1;
+ plane.parentElement.dataset.focus=[(x+dx/2)/100,(y+dy/2)/100].join(',');
  plane.style.transform=`scale(${k}) translate(${50-x-dx/2}%,${50-y-dy/2}%)`;
  rect.style.cssText=`left:${x}%;top:${y}%;width:${dx}%;height:${dy}%;opacity:${step?1:0};border-width:${2/k}px`;
  el.querySelector('figcaption span').textContent=copy;

@@ -159,3 +159,23 @@ header nav a{display:flex}
 #cursor{display:grid;place-items:center;position:absolute;width:35px;height:35px;transition:transform .17s ease-out}
 #cursor:before{content:'';width:18px;height:18px;border-radius:50%;background:#f87b37;border:1px solid var(--ink)}
 @media(max-width:490px){.followBar{gap:10px}.followBar select{width:100%;max-width:100%}.followBar label{width:100%;display:grid;gap:6px}.followBar{font-size:.89rem}#testLeader{flex-basis:100%}#testArrows .controlRow button{min-width:47px}}
+.walk+.read article>.mini{margin:30px 0}
+.jump{display:none}
+.lensbar{align-items:stretch}
+@media(max-width:790px){
+ .jump{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;background:var(--paper);border-block:1px solid var(--line);margin:-15px 0 24px}
+ .jump button{min-height:46px;flex:1 0 auto;font-size:clamp(.8rem,3.45vw,.95rem);font-weight:650;color:var(--pine)}
+ .jump button:hover,.jump button:focus-visible{background:var(--mint)}
+ .plan,#arrowPreview{scroll-margin-top:55px}
+ .jump~.promise #arrowPreview{scroll-margin-top:55px}
+ .steps button,.demoBar button,.compareView button,.toolNames a{min-height:44px}
+ .toolNames a{display:flex;align-items:center}
+ .lensbar a{height:auto}
+ .viewtop strong{font-size:.9rem;line-height:1.2}
+ .viewtop button,.inside button{min-width:40px;min-height:44px;flex-shrink:0}
+ .inside{gap:6px}
+ .inside p{max-height:21dvh;overflow:auto}
+ #viewer{width:96vw}
+ .viewport.large img{min-width:max(900px,150%)}
+ #search{min-width:42px;justify-content:center}
+}

@@ -83,10 +83,11 @@ return crumb('tools','Tool index')+`<section class="profile"><div><h1>${t.name}<
 ${plates[t.id].length>1?`<div class="detail">${shot(t.id,1)}</div>`:''}
 ${next('tool/'+following.id,'Next profile · '+following.name)}`}
 function priorities(){return intro('KeyPath priorities','Can someone who just changed their first key set up a whole set of shortcuts with the same confidence? That’s the question I’d use to decide what to build.')+
-`${promise(true)}
+`<div class="jump" role="group" aria-label="Jump to a KeyPath example"><button data-jump="arrows">Arrows</button><button data-jump="reuse">Packs</button><button data-jump="gestures">Tap &amp; hold</button><button data-jump="scope">App rules</button></div>
+${promise(true)}
 <section class="rail"><h2>Where to invest</h2></section>
 <p class="standfirst rationale">The biggest opportunity is the step from “I like that shortcut” to “I can make my own.” Give people a working example, let them change one part, and keep the rest familiar. Detailed timing and rule explanations can wait until someone needs them.</p>
-${plans.map(([tag,title,why,n,now,build,test,id])=>`<section class="plan"><div><strong class="priority">${tag}</strong><h2>${title}</h2><p class="standfirst">${why}</p>
+${plans.map(([tag,title,why,n,now,build,test,id])=>`<section class="plan" data-anchor="${id}"><div><strong class="priority">${tag}</strong><h2>${title}</h2><p class="standfirst">${why}</p>
 <div class="compareView" aria-label="View example" role="group"><button aria-pressed="false">KeyPath 1.5.1</button><button aria-pressed="true">Try the concept</button></div>
 <div data-version hidden>${shot('keypath',n)}</div><div data-version>${id==='scope'?contextDemo():concept(id)}</div></div><article><h3>Already in KeyPath</h3><p>${now}</p><h3>Proposed change</h3><p>${build}</p><h3>Decision test</h3><p>${test}</p>${navlink('theme/'+id,th(id).title)}</article></section>`).join('')}
 <div class="read"><article><h2>What stays out</h2><p><strong>Firmware management.</strong> A QMK layout is useful as a map of the physical board. Building firmware, tuning analog travel and managing RGB have better homes in the vendor tools.</p><p><strong>A general automation builder.</strong> Make a shortcut easy to invoke and inspect. Let dedicated automation apps own branching, scheduling and workflow execution.</p><p><strong>A permanent typing history.</strong> An explicit practice press should be enough. Never imply visibility into Secure Input, the login screen or keystrokes the keyboard firmware consumed.</p></article><aside>${navlink('theme/timing','Explore timing controls')}${navlink('sources','Evidence & sources')}</aside></div>`}
@@ -130,7 +131,16 @@ const viewer=$('#viewer'),finder=$('#finder');
 function view(id,i){let all=plates[id],p=all[i];viewer.innerHTML=`<div class="viewtop"><strong>${name(id)} · ${i+1} / ${all.length}</strong><button id="enlarge">Zoom in</button><button aria-label="Close image" id="close">${xicon}</button></div>
 <div class="viewport">${image(id,i,cap(id,i),false)}</div><div class="inside">${all.length>1?'<button id="prev" aria-label="Previous image">'+back+'</button>':''}<p>${cap(id,i)} ${link(p.src,'Image source')}</p>${all.length>1?'<button id="next" aria-label="Next image">'+arrow+'</button>':''}</div>`;
 if(!viewer.open)viewer.showModal();$('#close').onclick=()=>viewer.close();$('#close').focus();
-$('#enlarge').onclick=$('.viewport img').onclick=()=>{$('#enlarge').textContent=$('.viewport').classList.toggle('large')?'Fit image':'Zoom in'};
+const vp=$('.viewport'),photo=vp.querySelector('img');
+$('#enlarge').onclick=photo.onclick=e=>{
+ const bounds=photo.getBoundingClientRect();
+ const focus=$('.frame[data-shot="'+id+':'+i+'"]')?.dataset.focus;
+ const [x,y]=e.currentTarget===photo?[(e.clientX-bounds.left)/bounds.width,(e.clientY-bounds.top)/bounds.height]:focus?focus.split(',').map(Number):[.5,.5];
+ const large=vp.classList.toggle('large');
+ $('#enlarge').textContent=large?'Fit image':'Zoom in';
+ vp.scrollLeft=large?x*photo.clientWidth-vp.clientWidth/2:0;
+ vp.scrollTop=large?y*photo.clientHeight-vp.clientHeight/2:0;
+};
 if(all.length>1){$('#next').onclick=()=>view(id,(i+1)%all.length);$('#prev').onclick=()=>view(id,(i+all.length-1)%all.length)}
 viewer.onkeydown=e=>{if(e.key==='ArrowLeft')$('#prev')?.click();if(e.key==='ArrowRight')$('#next')?.click()}}
 function results(){let q=$('#query').value.trim().toLowerCase();
@@ -176,6 +186,12 @@ bar.parentElement.querySelectorAll('[data-version]').forEach((item,j)=>item.hidd
 $$('[data-mini]').forEach(el=>setupConcept(el.dataset.mini));
 if($('#replay'))setupTimeline();
 if($('#arrowPreview'))setupPreview();
+$$('[data-jump]').forEach(b=>b.onclick=()=>{
+ const target=b.dataset.jump==='arrows'?$('#arrowPreview'):$('[data-anchor="'+b.dataset.jump+'"]');
+ target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'start'});
+});
 if($('#keytest'))practice();if($('#context')){$('#context').onchange=$('#layer').onchange=contextUpdate;contextUpdate()}
 if($('#follow'))trackAtlas(previous);
 if(atlasChange){$('.lensbar [aria-current]').focus({preventScroll:true});window.scrollTo(0,oldY)}else if(reset){$('#main').focus({preventScroll:true});window.scrollTo(0,['tools','themes'].includes(route)?positions.get(hash)||0:0)}}
